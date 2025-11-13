@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplos de Código - Eventos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="css/exemplos-eventos.css">
+</head>
+<body>
+
+    <!-- Navbar Bootstrap -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">📓 Midia Note</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tags-semanticas.html">🏷️ Tags Semânticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="timers-bootstrap.html">⏱️ Timers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="eventos.html">🖱️ Eventos (Prático)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="exemplos-eventos.html">📝 Exemplos de Código</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes.html">🧪 Teste de Funções</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guia-funcoes-isolado.html">📚 Guia Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes-isolado.html">🔬 Teste Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes-interativo.html">💻 Teste Interativo</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <header>
+            <h1>📝 Exemplos de Código - Eventos JavaScript</h1>
+            <p>Blocos de código prontos para copiar e colar</p>
+        </header>
+
+        <!-- EVENTOS DE MOUSE -->
+        <h2 class="titulo-categoria">🖱️ Eventos de Mouse</h2>
+
+        <!-- CLICK -->
+        <div class="codigo-box">
+            <h3>1️⃣ click - Clique Simples</h3>
+            <p>Dispara quando o usuário clica no elemento uma vez.</p>
+            <div class="tag-uso">Uso: Botões, Links, Elementos clicáveis</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('click-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="click-code">document.getElementById("meuBotao").addEventListener("click", function(event){
+    console.log("Elemento clicado!");
+    console.log("Alvo:", event.target);
+    
+    // Fazer algo
+    this.style.background = "blue";
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- DBLCLICK -->
+        <div class="codigo-box">
+            <h3>2️⃣ dblclick - Duplo Clique</h3>
+            <p>Dispara quando o usuário clica duas vezes rapidamente no elemento.</p>
+            <div class="tag-uso">Uso: Seleção de texto, Editar item</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('dblclick-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="dblclick-code">var elemento = document.querySelector(".item");
+
+elemento.addEventListener("dblclick", function(event){
+    console.log("Duplo clique detectado!");
+    this.textContent = "Editando...";
+    this.style.background = "yellow";
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- MOUSEOVER -->
+        <div class="codigo-box">
+            <h3>3️⃣ mouseover - Mouse Sobre (Com Bubbling)</h3>
+            <p>Dispara quando o mouse entra no elemento. Sofre bubbling (propaga para pais).</p>
+            <div class="tag-uso">Uso: Efeitos hover, Tooltips</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('mouseover-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="mouseover-code">document.querySelector(".card").addEventListener("mouseover", function(){
+    console.log("Mouse sobre a carta!");
+    this.style.boxShadow = "0 5px 20px rgba(0,0,0,0.3)";
+    this.style.transform = "scale(1.05)";
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- MOUSEOUT -->
+        <div class="codigo-box">
+            <h3>4️⃣ mouseout - Mouse Sai (Com Bubbling)</h3>
+            <p>Dispara quando o mouse sai do elemento. Sofre bubbling.</p>
+            <div class="tag-uso">Uso: Remover efeitos hover</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('mouseout-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="mouseout-code">document.querySelector(".card").addEventListener("mouseout", function(){
+    console.log("Mouse saiu da carta!");
+    this.style.boxShadow = "none";
+    this.style.transform = "scale(1)";
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- MOUSEENTER -->
+        <div class="codigo-box">
+            <h3>5️⃣ mouseenter - Mouse Entra (SEM Bubbling) ⭐ Recomendado</h3>
+            <p>Como mouseover, mas NÃO sofre bubbling. Melhor performance.</p>
+            <div class="tag-uso">Uso: Efeitos hover (MELHOR)</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('mouseenter-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="mouseenter-code">document.querySelector("button").addEventListener("mouseenter", function(){
+    console.log("Mouse entrou no botão!");
+    this.style.background = "#667eea";
+    this.style.color = "white";
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- MOUSELEAVE -->
+        <div class="codigo-box">
+            <h3>6️⃣ mouseleave - Mouse Sai (SEM Bubbling) ⭐ Recomendado</h3>
+            <p>Como mouseout, mas NÃO sofre bubbling. Melhor performance.</p>
+            <div class="tag-uso">Uso: Remover efeitos hover (MELHOR)</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('mouseleave-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="mouseleave-code">document.querySelector("button").addEventListener("mouseleave", function(){
+    console.log("Mouse saiu do botão!");
+    this.style.background = "#333";
+    this.style.color = "white";
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- MOUSEMOVE -->
+        <div class="codigo-box">
+            <h3>7️⃣ mousemove - Movimento do Mouse</h3>
+            <p>Dispara continuamente conforme o mouse se move dentro do elemento.</p>
+            <div class="tag-uso">Uso: Rastreamento de mouse, Animações</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('mousemove-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="mousemove-code">document.addEventListener("mousemove", function(event){
+    console.log("X: " + event.clientX + ", Y: " + event.clientY);
+    
+    // Mover elemento seguindo o mouse
+    var elemento = document.getElementById("seguidor");
+    elemento.style.left = event.clientX + "px";
+    elemento.style.top = event.clientY + "px";
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- EVENTOS DE TECLADO -->
+        <h2 class="titulo-categoria">⌨️ Eventos de Teclado</h2>
+
+        <!-- KEYDOWN -->
+        <div class="codigo-box">
+            <h3>8️⃣ keydown - Tecla Pressionada ⭐ Recomendado</h3>
+            <p>Dispara quando uma tecla é pressionada. Funciona com TODAS as teclas.</p>
+            <div class="tag-uso">Uso: Validação de entrada, Atalhos</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('keydown-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="keydown-code">document.addEventListener("keydown", function(event){
+    console.log("Tecla pressionada: " + event.key);
+    console.log("Código: " + event.code);
+    
+    // Verificar tecla específica
+    if(event.key === "Enter"){
+        console.log("ENTER foi pressionado!");
+    }
+    
+    // Atalho: Ctrl + S
+    if(event.ctrlKey && event.key === "s"){
+        event.preventDefault(); // Evita salvar a página
+        console.log("Seu atalho aqui!");
+    }
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- KEYUP -->
+        <div class="codigo-box">
+            <h3>9️⃣ keyup - Tecla Liberada</h3>
+            <p>Dispara quando uma tecla é liberada após ser pressionada.</p>
+            <div class="tag-uso">Uso: Busca em tempo real, Validação</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('keyup-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="keyup-code">document.getElementById("busca").addEventListener("keyup", function(event){
+    var termo = event.target.value;
+    console.log("Buscando: " + termo);
+    
+    // Busca em tempo real
+    if(termo.length > 2){
+        // Fazer requisição de busca
+        console.log("Chamando API de busca...");
+    }
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- KEYPRESS -->
+        <div class="codigo-box">
+            <h3>🔟 keypress - Caractere Digitado (Obsoleto)</h3>
+            <p>⚠️ OBSOLETO! Use keydown. Só funciona com caracteres imprimíveis.</p>
+            <div class="tag-uso">Uso: Não usar (use keydown no lugar)</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('keypress-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="keypress-code">// ⚠️ NÃO RECOMENDADO - Use keydown ao invés
+document.addEventListener("keypress", function(event){
+    console.log("Caractere: " + event.key);
+});
+
+// ✅ RECOMENDADO
+document.addEventListener("keydown", function(event){
+    console.log("Tecla: " + event.key);
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- EVENTOS DE FOCO -->
+        <h2 class="titulo-categoria">👁️ Eventos de Foco</h2>
+
+        <!-- FOCUS -->
+        <div class="codigo-box">
+            <h3>1️⃣1️⃣ focus - Elemento Recebe Foco</h3>
+            <p>Dispara quando um elemento recebe foco (input, textarea, botão, etc).</p>
+            <div class="tag-uso">Uso: Validação de formulário, Destaque de campo</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('focus-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="focus-code">document.getElementById("email").addEventListener("focus", function(){
+    console.log("Campo de email recebeu foco!");
+    this.style.borderColor = "#667eea";
+    this.style.boxShadow = "0 0 5px #667eea";
+    
+    // Mostrar dica
+    document.getElementById("dica").style.display = "block";
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- BLUR -->
+        <div class="codigo-box">
+            <h3>1️⃣2️⃣ blur - Elemento Perde Foco</h3>
+            <p>Dispara quando um elemento perde foco.</p>
+            <div class="tag-uso">Uso: Validação, Salvar dados</div>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('blur-code')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="blur-code">document.getElementById("email").addEventListener("blur", function(){
+    console.log("Campo de email perdeu foco!");
+    this.style.borderColor = "#ddd";
+    this.style.boxShadow = "none";
+    
+    // Validar email
+    if(!this.value.includes("@")){
+        console.log("Email inválido!");
+        this.style.borderColor = "red";
+    }
+    
+    // Ocultar dica
+    document.getElementById("dica").style.display = "none";
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- EXEMPLO COMPLETO -->
+        <h2 class="titulo-categoria">🎯 Exemplo Completo: Formulário</h2>
+
+        <div class="codigo-box">
+            <h3>Usar múltiplos eventos juntos</h3>
+            <p>Exemplo prático combinando vários eventos.</p>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('exemplo-completo')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="exemplo-completo">// HTML
+// &lt;input type="text" id="nome" placeholder="Digite seu nome"&gt;
+// &lt;button id="enviar"&gt;Enviar&lt;/button&gt;
+
+var input = document.getElementById("nome");
+var botao = document.getElementById("enviar");
+
+// Quando entra no input
+input.addEventListener("focus", function(){
+    console.log("Usuário começou a digitar");
+    this.style.borderColor = "#667eea";
+});
+
+// Enquanto digita
+input.addEventListener("keyup", function(){
+    console.log("Nome: " + this.value);
+    if(this.value.length > 3){
+        botao.disabled = false;
+    } else {
+        botao.disabled = true;
+    }
+});
+
+// Quando sai do input
+input.addEventListener("blur", function(){
+    console.log("Usuário saiu do campo");
+    if(this.value === ""){
+        this.style.borderColor = "red";
+    }
+});
+
+// Quando clica no botão
+botao.addEventListener("click", function(){
+    console.log("Enviando: " + input.value);
+    alert("Nome enviado: " + input.value);
+});
+
+// Enviar também com ENTER
+document.addEventListener("keydown", function(event){
+    if(event.key === "Enter"){
+        botao.click();
+    }
+});</code></pre>
+            </div>
+        </div>
+
+        <!-- DICAS -->
+        <h2 class="titulo-categoria">💡 Dicas e Boas Práticas</h2>
+
+        <div class="codigo-box">
+            <h3>Removendo Event Listeners</h3>
+            <p>Se você quer parar de ouvir um evento, use <code>removeEventListener</code>.</p>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('remove-listener')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="remove-listener">function minha_funcao(event){
+    console.log("Clicado!");
+}
+
+var botao = document.getElementById("meuBotao");
+
+// Adicionar
+botao.addEventListener("click", minha_funcao);
+
+// Remover
+botao.removeEventListener("click", minha_funcao);</code></pre>
+            </div>
+        </div>
+
+        <div class="codigo-box">
+            <h3>Event Delegation (Delegação de Eventos)</h3>
+            <p>Usar um listener em um elemento pai para vários elementos filhos.</p>
+            <div class="codigo-wrapper">
+                <button class="btn btn-sm btn-secondary btn-copiar" onclick="copiarCodigo('delegation')">📋 Copiar</button>
+                <pre class="codigo-bloco"><code id="delegation">// ❌ Ineficiente - um listener para cada item
+document.querySelectorAll(".item").forEach(function(item){
+    item.addEventListener("click", function(){
+        console.log("Item clicado!");
+    });
+});
+
+// ✅ Eficiente - um listener no container
+document.querySelector(".container").addEventListener("click", function(event){
+    if(event.target.classList.contains("item")){
+        console.log("Item clicado!");
+    }
+});</code></pre>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Midia Note - Exemplos de Código de Eventos | Bootstrap 5</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+        // Highlightjs
+        hljs.highlightAll();
+
+        // Copiar código
+        function copiarCodigo(elementId) {
+            var elemento = document.getElementById(elementId);
+            var texto = elemento.textContent;
+            
+            navigator.clipboard.writeText(texto).then(function() {
+                alert("✅ Código copiado para a área de transferência!");
+            }).catch(function() {
+                alert("❌ Erro ao copiar o código");
+            });
+        }
+    </script>
+
+</body>
+</html>

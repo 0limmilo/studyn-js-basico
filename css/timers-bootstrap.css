@@ -1,0 +1,61 @@
+body {
+    background: #f8f9fa;
+}
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+.exemplo {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-left: 5px solid #667eea;
+}
+.exemplo h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+}
+.output {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    min-height: 60px;
+    max-height: 150px;
+    overflow-y: auto;
+    border-left: 4px solid #667eea;
+    color: #333;
+    margin: 10px 0;
+}
+.status {
+    font-size: 12px;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    background: #ecf0f1;
+}
+.status.ativo {
+    background: #d5f4e6;
+    color: #27ae60;
+}
+.status.parado {
+    background: #fadbd8;
+    color: #e74c3c;
+}
+footer {
+    background: #2c3e50;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 40px;
+}

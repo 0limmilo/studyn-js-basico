@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste de Funções Isoladas - JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/teste-funcoes-isolado.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">🚀 StudyJS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tags-semanticas.html">🏷️ Tags Semânticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="timers-bootstrap.html">⏱️ Timers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="eventos.html">🖱️ Eventos (Prático)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="exemplos-eventos.html">📝 Exemplos de Código</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes.html">🧪 Teste de Funções</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guia-funcoes-isolado.html">📚 Guia Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="teste-funcoes-isolado.html">🔬 Teste Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes-interativo.html">💻 Teste Interativo</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🔬 Teste de Funções Isoladas</h1>
+        <p>Ambientes de teste separados por lógica de funcionamento - Cada função tem seu próprio sandbox</p>
+    </div>
+
+    <!-- Container Principal -->
+    <div class="container-fluid">
+
+        <!-- ========== AMBIENTE 1: TIPOS DE DADOS E NUMÉRICOS ========== -->
+        <div class="environment-section">
+            <h2><span class="emoji">🔢</span>Ambiente 1: Tipos de Dados e Numéricos</h2>
+
+            <div class="function-group">
+                <h3><span class="emoji">🔢</span>numberTesting() - Testando Tipos de Dados</h3>
+                <p>Testa tipos de dados numéricos (Infinity, NaN, concatenação com strings, null, undefined)</p>
+                <span class="info-badge">Tipos de Dados</span>
+                <span class="info-badge">typeof</span>
+                <button class="btn-test" onclick="numberTesting()">▶️ Executar</button>
+                <button class="btn-test btn-clear" onclick="limparConsoleNumerico()">🗑️ Limpar</button>
+                
+                <div class="console-output" id="consoleNumerico">
+                    <div class="console-log" style="color: #ffff00;">📌 Testando tipos de dados...</div>
+                </div>
+            </div>
+
+            <div class="function-group">
+                <h3><span class="emoji">🔍</span>parseNumero() - Parsing e Validação</h3>
+                <p>Demonstra parseFloat, parseInt, toFixed, isNaN e Number.MAX/MIN_VALUE</p>
+                <span class="info-badge">Parsing</span>
+                <span class="info-badge">Validação</span>
+                <button class="btn-test" onclick="parseNumero()">▶️ Executar</button>
+                <button class="btn-test btn-clear" onclick="limparConsoleNumerico()">🗑️ Limpar</button>
+                
+                <div class="console-output" id="consoleNumerico2">
+                    <div class="console-log" style="color: #ffff00;">📌 Testando parsing e validação...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ========== AMBIENTE 2: STRINGS E ARRAYS ========== -->
+        <div class="environment-section">
+            <h2><span class="emoji">📝</span>Ambiente 2: Strings e Arrays</h2>
+
+            <div class="function-group">
+                <h3><span class="emoji">📝</span>funcaoString() - Métodos de String</h3>
+                <p>Trabalha com métodos de string: length, indexOf, slice, replace, split, trim, etc</p>
+                <span class="info-badge">String Methods</span>
+                <span class="info-badge">Manipulação de Texto</span>
+                <button class="btn-test" onclick="funcaoString()">▶️ Executar</button>
+                <button class="btn-test btn-clear" onclick="limparConsoleString()">🗑️ Limpar</button>
+                
+                <div class="console-output" id="consoleString">
+                    <div class="console-log" style="color: #ffff00;">📌 Testando métodos de string...</div>
+                </div>
+            </div>
+
+            <div class="function-group">
+                <h3><span class="emoji">📊</span>arrRay() - Métodos de Array</h3>
+                <p>Testa métodos de array: push, pop, shift, unshift, splice, reverse, join. <strong>Mostra o ARRAY sendo manipulado!</strong></p>
+                <span class="info-badge">Array Methods</span>
+                <span class="info-badge">Manipulação de Array</span>
+                <button class="btn-test" onclick="arrRay()">▶️ Executar</button>
+                <button class="btn-test btn-clear" onclick="limparConsoleArray()">🗑️ Limpar</button>
+                
+                <div class="array-display">
+                    <h5>📊 Estado Atual do Array:</h5>
+                    <div id="arrayDisplay" style="margin-top: 10px;">
+                        <span style="color: #999;">Clique em 'Executar' para ver o array sendo manipulado</span>
+                    </div>
+                </div>
+
+                <div class="console-output" id="consoleArray">
+                    <div class="console-log" style="color: #ffff00;">📌 Testando métodos de array...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ========== AMBIENTE 3: OBJETOS E CALLBACKS ========== -->
+        <div class="environment-section">
+            <h2><span class="emoji">🎯</span>Ambiente 3: Objetos e Callbacks</h2>
+
+            <div class="function-group">
+                <h3><span class="emoji">🎯</span>objeto() - Criando Objetos</h3>
+                <p>Demonstra criação de objetos com propriedades e métodos usando <code>this</code></p>
+                <span class="info-badge">Objects</span>
+                <span class="info-badge">Methods</span>
+                <button class="btn-test" onclick="objeto()">▶️ Executar</button>
+                <button class="btn-test btn-clear" onclick="limparConsoleObjeto()">🗑️ Limpar</button>
+                
+                <div class="console-output" id="consoleObjeto">
+                    <div class="console-log" style="color: #ffff00;">📌 Criando e acessando objeto...</div>
+                </div>
+            </div>
+
+            <div class="function-group">
+                <h3><span class="emoji">📞</span>chamadDeBacks() - Funções Callback</h3>
+                <p>Demonstra o uso de funções callback em cálculos (Pitágoras e área de quadrado)</p>
+                <span class="info-badge">Callbacks</span>
+                <span class="info-badge">Funções Passadas como Argumento</span>
+                <button class="btn-test" onclick="chamadDeBacks()">▶️ Executar</button>
+                <button class="btn-test btn-clear" onclick="limparConsoleCallback()">🗑️ Limpar</button>
+                
+                <div class="console-output" id="consoleCallback">
+                    <div class="console-log" style="color: #ffff00;">📌 Testando callbacks...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ========== AMBIENTE 4: MANIPULAÇÃO DO DOM ========== -->
+        <div class="environment-section">
+            <h2><span class="emoji">🏷️</span>Ambiente 4: Manipulação do DOM</h2>
+
+            <div class="function-group">
+                <h3><span class="emoji">📅</span>dayList() - Array + Manipulação DOM</h3>
+                <p><strong>Demonstra manipulação de ARRAY e criação dinâmica de elementos!</strong> Cria uma lista dos dias da semana usando <code>createElement()</code> e <code>appendChild()</code></p>
+                <span class="info-badge">Array</span>
+                <span class="info-badge">DOM Manipulation</span>
+                <span class="info-badge">createElement</span>
+                <button class="btn-test" onclick="dayList()">▶️ Executar</button>
+                <button class="btn-test btn-clear" onclick="limparVisualizacaoDayList()">🗑️ Limpar</button>
+                
+                <div class="visual-demo">
+                    <h5>🔍 Visualização DOM:</h5>
+                    <div id="dayListDemo" style="width: 100%; margin-top: 10px;">
+                        <span style="color: #999;">Clique em 'Executar' para criar a lista dinamicamente</span>
+                    </div>
+                </div>
+
+                <div class="console-output" id="consoleDayList">
+                    <div class="console-log" style="color: #ffff00;">📌 Testando dayList...</div>
+                </div>
+            </div>
+
+            <div class="function-group">
+                <h3><span class="emoji">⚙️</span>managerTagsAtt() - Gerenciamento de Atributos</h3>
+                <p>Gerencia atributos HTML: setAttribute, removeAttribute, classList</p>
+                <span class="info-badge">setAttribute</span>
+                <span class="info-badge">removeAttribute</span>
+                <button class="btn-test" onclick="managerTagsAtt()">▶️ Executar</button>
+                <button class="btn-test btn-clear" onclick="limparConsoleTagsAtt()">🗑️ Limpar</button>
+                
+                <div class="visual-demo">
+                    <h5>🔍 Elementos Criados:</h5>
+                    <div id="tagsAttDemo" style="width: 100%; margin-top: 10px;">
+                        <span style="color: #999;">Clique em 'Executar' para criar e modificar elementos</span>
+                    </div>
+                </div>
+
+                <div class="console-output" id="consoleTagsAtt">
+                    <div class="console-log" style="color: #ffff00;">📌 Testando setAttribute...</div>
+                </div>
+            </div>
+
+            <div class="function-group">
+                <h3><span class="emoji">🏷️</span>managerTags() - Manipulação Avançada de DOM</h3>
+                <p>Manipulação avançada de DOM: appendChild, removeChild, insertBefore, replaceChild</p>
+                <span class="info-badge">appendChild</span>
+                <span class="info-badge">removeChild</span>
+                <span class="info-badge">insertBefore</span>
+                <span class="info-badge">replaceChild</span>
+                <button class="btn-test" onclick="managerTags()">▶️ Executar</button>
+                <button class="btn-test btn-clear" onclick="limparConsoleManagerTags()">🗑️ Limpar</button>
+                
+                <div class="console-output" id="consoleManagerTags">
+                    <div class="console-log" style="color: #ffff00;">📌 Testando manipulação de DOM...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ========== AMBIENTE 5: TIMERS E ASYNC ========== -->
+        <div class="environment-section">
+            <h2><span class="emoji">⏱️</span>Ambiente 5: Timers e Operações Assíncronas</h2>
+
+            <div class="function-group">
+                <h3><span class="emoji">⏱️</span>timeS() - setTimeout e setInterval</h3>
+                <p>Demonstra setTimeout e setInterval com clearInterval quando idade = 18</p>
+                <span class="info-badge">setTimeout</span>
+                <span class="info-badge">setInterval</span>
+                <span class="info-badge">clearInterval</span>
+                <button class="btn-test" onclick="timeS()">▶️ Executar (aguarde 6 segundos)</button>
+                <button class="btn-test btn-clear" onclick="limparConsoleTimers()">🗑️ Limpar</button>
+                
+                <div class="console-output" id="consoleTimers">
+                    <div class="console-log" style="color: #ffff00;">📌 Testando timers...</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>🚀 Plataforma de Aprendizado JavaScript | Ambientes Isolados para Melhor Compreensão</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">Cada grupo de funções tem seu próprio sandbox para teste controlado</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ============================================
+        // FUNÇÕES DE LOGGING PERSONALIZADAS
+        // ============================================
+        
+        function criarLog(elementoId) {
+            return function(...args) {
+                const elemento = document.getElementById(elementoId);
+                const message = args.map(arg => {
+                    if (typeof arg === 'object') {
+                        return JSON.stringify(arg, null, 2);
+                    }
+                    return String(arg);
+                }).join(' ');
+                
+                const logElement = document.createElement('div');
+                logElement.className = 'console-log';
+                logElement.style.color = '#00ff00';
+                logElement.textContent = '> ' + message;
+                elemento.appendChild(logElement);
+                elemento.scrollTop = elemento.scrollHeight;
+                
+                // Também logar no console do navegador
+                console.log(...args);
+            };
+        }
+
+        // ============================================
+        // AMBIENTE 1: TIPOS DE DADOS E NUMÉRICOS
+        // ============================================
+
+        function numberTesting(){
+            const log = criarLog('consoleNumerico');
+            
+            var number = 10;
+
+            log("=== TESTANDO TIPOS DE DADOS NUMÉRICOS ===");
+            log("Tipo de dado +Infinity: " + typeof +Infinity);
+            log("Tipo de dado -Infinity: " + typeof -Infinity);
+            
+            log("Tipo de dado da variavel number (10): " + typeof number);
+            
+            log("NaN (Not a Number): " + NaN);
+            log("Tipo de dado NaN: " + typeof NaN);
+
+            var soma = number + "10";
+
+            log("Testando concatenação: number + '10' = " + soma);
+            log("Tipo do resultado (string): " + typeof soma);
+
+            var semValorAtribuido = null;
+            var variavelCriada;
+
+            log("Variável com null atribuído: " + semValorAtribuido);
+            log("Variável criada mas não atribuída: " + variavelCriada);
+        }
+
+        function limparConsoleNumerico() {
+            document.getElementById('consoleNumerico').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+            document.getElementById('consoleNumerico2').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+        }
+
+        function parseNumero(){
+            const log = criarLog('consoleNumerico2');
+
+            log("=== TESTANDO PARSING E VALIDAÇÃO DE NÚMEROS ===");
+            log("parseFloat('20.12033'): " + parseFloat('20.12033'));
+            log("parseInt('20.12033'): " + parseInt('20.12033'));
+            log("(20.12033).toFixed(2): " + (20.12033).toFixed(2));
+
+            log("");
+            log("=== TESTANDO isNaN (Is Not A Number) ===");
+            log("isNaN('Número'): " + isNaN("Número") + " - texto não é número");
+            log("isNaN(20.12033): " + isNaN(20.12033) + " - número é número");
+            log("isNaN('20.12033'): " + isNaN("20.12033") + " - string numérica é convertida");
+
+            log("");
+            log("=== VALORES LIMITES NUMÉRICOS ===");
+            log("Number.MAX_VALUE: " + Number.MAX_VALUE);
+            log("Number.MIN_VALUE: " + Number.MIN_VALUE);
+        }
+
+        // ============================================
+        // AMBIENTE 2: STRINGS E ARRAYS
+        // ============================================
+
+        function funcaoString(){
+            const log = criarLog('consoleString');
+
+            log("=== TESTANDO MÉTODOS DE STRING ===");
+            
+            var name = "Milo";
+            var name1 = "Ivy Santos";
+
+            log("String 'Milo' - length: " + name.length);
+            log("String 'Ivy Santos' - length: " + name1.length);
+
+            var name2 = "Sylvie Indrath";
+
+            log("");
+            log("=== indexOf e lastIndexOf ===");
+            log("indexOf('Indrath') em '" + name2 + "': " + name2.indexOf("Indrath"));
+
+            var nomesCompleto = "Milo Santos, Ivy Santos";
+            var santos1 = nomesCompleto.indexOf("Santos");
+            var santos2 = nomesCompleto.lastIndexOf("Santos");
+
+            log("Primeira ocorrência de 'Santos': " + santos1);
+            log("Última ocorrência de 'Santos': " + santos2);
+
+            log("");
+            log("=== slice (extrai parte da string) ===");
+            var indrath = name2.slice(7, 14);
+            log("slice(7, 14) de '" + name2 + "': '" + indrath + "'");
+
+            log("");
+            log("=== replace (substitui texto) ===");
+            var leywin = name2.replace("Indrath", "Leywin");
+            log("Após replace('Indrath', 'Leywin'): '" + leywin + "'");
+
+            log("");
+            log("=== toUpperCase e toLowerCase ===");
+            log("toUpperCase(): '" + leywin.toUpperCase() + "'");
+            log("toLowerCase(): '" + leywin.toLowerCase() + "'");
+
+            log("");
+            log("=== trim (remove espaços em branco) ===");
+            var lunaTrim = "          Luna           ";
+            var trimL = lunaTrim.trim();
+            log("Original: '" + lunaTrim + "'");
+            log("Após trim(): '" + trimL + "'");
+
+            log("");
+            log("=== split (divide string em array) ===");
+            var nomes = "Milo, Ivy, Silvy, Luna";
+            var splitNomes = nomes.split(", ");
+            log("split(', ') de '" + nomes + "':");
+            log(splitNomes);
+        }
+
+        function limparConsoleString() {
+            document.getElementById('consoleString').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+        }
+
+        function arrRay(){
+            const log = criarLog('consoleArray');
+
+            var ar = ["Milo", "Ivy", "Silvy", "Luna"];
+
+            function exibirArray(titulo) {
+                log(titulo);
+                const display = document.getElementById('arrayDisplay');
+                const html = ar.map(item => `<span class="array-item">"${item}"</span>`).join('');
+                display.innerHTML = '<div style="margin-top: 10px;">' + html + '</div><div style="margin-top: 5px; color: #666; font-size: 0.9rem;">Total: ' + ar.length + ' elementos</div>';
+            }
+
+            log("=== TESTANDO MÉTODOS DE ARRAY ===");
+            log("Array original: " + JSON.stringify(ar));
+            exibirArray("📊 Estado inicial:");
+            
+            log("");
+            log("Comprimento original do array: " + ar.length);
+            
+            log("--- push('Santos') ---");
+            ar.push("Santos");
+            log("Array após push: " + JSON.stringify(ar));
+            exibirArray("📊 Após push:");
+            
+            log("");
+            log("--- pop() ---");
+            ar.pop("Santos");
+            log("Array após pop: " + JSON.stringify(ar));
+            exibirArray("📊 Após pop:");
+            
+            log("");
+            log("--- unshift('Santos') ---");
+            ar.unshift("Santos");
+            log("Array após unshift: " + JSON.stringify(ar));
+            exibirArray("📊 Após unshift:");
+            
+            log("");
+            log("--- shift() ---");
+            ar.shift("Santos");
+            log("Array após shift: " + JSON.stringify(ar));
+            exibirArray("📊 Após shift:");
+            
+            log("");
+            log("Último elemento do array: " + ar[ar.length - 1]);
+            
+            log("");
+            log("=== Array.isArray() ===");
+            log("Array.isArray(4): " + Array.isArray(4) + " - número não é array");
+            log("Array.isArray(ar): " + Array.isArray(ar) + " - ar é array");
+
+            log("");
+            log("==================================================");
+
+            log("--- splice(2, 0, 'Indrath') ---");
+            ar.splice(2, 0, "Indrath");
+            log("Array após splice inserir: " + JSON.stringify(ar));
+            exibirArray("📊 Após splice inserir:");
+            
+            log("");
+            log("--- splice(2, 1) - removendo 1 elemento ---");
+            ar.splice(2, 1);
+            log("Array após splice remover: " + JSON.stringify(ar));
+            exibirArray("📊 Após splice remover:");
+            
+            log("");
+            log("--- join(', ') ---");
+            var j = ar.join(", ");
+            log("Array transformado em string: '" + j + "'");
+            
+            log("");
+            log("--- reverse() ---");
+            ar.reverse();
+            log("Array após reverse: " + JSON.stringify(ar));
+            exibirArray("📊 Após reverse:");
+        }
+
+        function limparConsoleArray() {
+            document.getElementById('consoleArray').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+            document.getElementById('arrayDisplay').innerHTML = '<span style="color: #999;">Estado será atualizado ao executar a função</span>';
+        }
+
+        // ============================================
+        // AMBIENTE 3: OBJETOS E CALLBACKS
+        // ============================================
+
+        function objeto(){
+            const log = criarLog('consoleObjeto');
+
+            log("=== CRIANDO OBJETO ===");
+            
+            var mulher = {
+                nome: "Ivy",
+                idade: 18,
+                gosto: function(){
+                    log("  └─ Método gosto(): gosta de café");
+                },
+                ola: function(){
+                    log("  └─ Método ola(): Olá " + this.nome);
+                },
+                BoasVindas: function(){
+                    return "Sr. " + this.nome;
+                }
+            }
+
+            log("Objeto criado:");
+            log("{");
+            log("  nome: 'Ivy',");
+            log("  idade: 18,");
+            log("  gosto: function() { ... },");
+            log("  ola: function() { ... },");
+            log("  BoasVindas: function() { ... }");
+            log("}");
+
+            log("");
+            log("=== ACESSANDO PROPRIEDADES ===");
+            log("mulher.nome: " + mulher.nome);
+            log("mulher.idade: " + mulher.idade);
+            
+            log("");
+            log("=== CHAMANDO MÉTODOS ===");
+            mulher.gosto();
+            mulher.ola();
+            
+            log("");
+            log("=== MÉTODO QUE RETORNA VALOR ===");
+            var boa = mulher.BoasVindas()
+            log("mulher.BoasVindas(): " + boa);
+        }
+
+        function limparConsoleObjeto() {
+            document.getElementById('consoleObjeto').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+        }
+
+        function chamadDeBacks(){
+            const log = criarLog('consoleCallback');
+
+            log("=== DEMONSTRAÇÃO DE FUNÇÕES CALLBACK ===");
+            log("Callbacks são funções passadas como argumento para outras funções");
+            log("");
+
+            function callback(number){
+                log("  [CALLBACK] Resultado recebido: " + number);
+            }
+
+            function pitagoras(h, b, call){
+                log("1️⃣ Função pitagoras(h=" + h + ", b=" + b + ", callback)");
+                log("   Calculando: c² = h² + b²");
+                var c = Math.sqrt(h**2 + b**2);
+                log("   Resultado: " + c);
+                call(c);
+            }
+
+            function quadrado(x, y, call){
+                log("1️⃣ Função quadrado(x=" + x + ", y=" + y + ", callback)");
+                log("   Calculando: área = x × y");
+                var baseXaltura = x * y;
+                log("   Resultado: " + baseXaltura);
+                call(baseXaltura);
+            }
+
+            log("--- Executando quadrado(2.87, 4.75, callback) ---");
+            quadrado(2.87, 4.75, callback);
+            
+            log("");
+            log("--- Executando pitagoras(3, 4, callback) ---");
+            pitagoras(3, 4, callback);
+        }
+
+        function limparConsoleCallback() {
+            document.getElementById('consoleCallback').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+        }
+
+        // ============================================
+        // AMBIENTE 4: MANIPULAÇÃO DO DOM
+        // ============================================
+
+        function dayList(){
+            const log = criarLog('consoleDayList');
+
+            log("=== CRIANDO LISTA DINÂMICA COM ARRAY ===");
+            log("");
+
+            // Array com os dias da semana
+            var day = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+
+            log("1. ARRAY CRIADO:");
+            log("   var day = " + JSON.stringify(day));
+            log("");
+
+            log("2. CRIANDO ELEMENTOS DOM:");
+            
+            var demoDiv = document.getElementById('dayListDemo');
+            demoDiv.innerHTML = '';
+
+            var body = document.getElementsByTagName('body');
+            var createUl = document.createElement('ul');
+
+            log("   - createElement('ul') ✓");
+
+            demoDiv.appendChild(createUl);
+
+            log("   - appendChild(createUl) para adicionar ao demo ✓");
+            log("");
+
+            log("3. ITERANDO SOBRE O ARRAY E CRIANDO ELEMENTOS:");
+            
+            for(var i = 0; i < day.length; i++){
+                var creatLi = document.createElement('li');
+                var textoDay = document.createTextNode(day[i]);
+                creatLi.appendChild(textoDay);
+                createUl.appendChild(creatLi);
+
+                log("   [" + i + "] createElement('li') + createTextNode('" + day[i] + "') ✓");
+            }
+
+            log("");
+            log("✅ Lista criada com " + day.length + " elementos!");
+            log("");
+            log("Você pode ver a lista sendo renderizada acima ☝️");
+        }
+
+        function limparVisualizacaoDayList() {
+            document.getElementById('dayListDemo').innerHTML = '<span style="color: #999;">Clique em "Executar" para criar a lista</span>';
+            document.getElementById('consoleDayList').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+        }
+
+        function managerTagsAtt(){
+            const log = criarLog('consoleTagsAtt');
+
+            log("=== GERENCIANDO ATRIBUTOS HTML ===");
+            log("");
+
+            var title = document.createElement("h1");
+            title.className = "title";
+            title.textContent = "Título de Teste";
+
+            var img = document.createElement("img");
+            var demoDiv = document.getElementById('tagsAttDemo');
+            demoDiv.innerHTML = '';
+
+            log("1. CRIANDO ELEMENTOS:");
+            log("   - createElement('h1') ✓");
+            log("   - createElement('img') ✓");
+            log("");
+
+            log("2. USANDO setAttribute() - ADICIONANDO ATRIBUTOS:");
+            
+            img.setAttribute("src", "luna-image-grok.jpeg");
+            log("   - img.setAttribute('src', 'luna-image-grok.jpeg') ✓");
+            
+            img.setAttribute("style", "max-width: 150px; border-radius: 8px; border: 2px solid #667eea;");
+            log("   - img.setAttribute('style', '...') ✓");
+            
+            title.setAttribute("id", "meu-titulo");
+            log("   - title.setAttribute('id', 'meu-titulo') ✓");
+            
+            title.setAttribute("style", "color: #667eea; border-left: 5px solid #667eea; padding-left: 15px;");
+            log("   - title.setAttribute('style', '...') ✓");
+
+            log("");
+            log("3. ADICIONANDO ELEMENTOS AO DOM:");
+            demoDiv.appendChild(title);
+            demoDiv.appendChild(document.createElement('br'));
+            demoDiv.appendChild(img);
+            log("   - appendChild(title) ✓");
+            log("   - appendChild(img) ✓");
+
+            log("");
+            log("4. USANDO removeAttribute() - REMOVENDO ATRIBUTOS:");
+            log("   - Removendo class do title...");
+            title.removeAttribute("class");
+            log("   - title.removeAttribute('class') ✓");
+
+            log("");
+            log("✅ Atributos foram modificados (veja acima)");
+        }
+
+        function limparConsoleTagsAtt() {
+            document.getElementById('consoleTagsAtt').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+            document.getElementById('tagsAttDemo').innerHTML = '<span style="color: #999;">Clique em "Executar"</span>';
+        }
+
+        function managerTags(){
+            const log = criarLog('consoleManagerTags');
+
+            log("=== MANIPULAÇÃO AVANÇADA DE DOM ===");
+            log("");
+
+            var title = document.createElement("h1");
+            title.className = "title";
+            title.textContent = "Título H1 Original";
+
+            var header = document.createElement("div");
+            header.className = "header";
+
+            log("1. CRIANDO ELEMENTOS:");
+            log("   - createElement('h1') ✓");
+            log("   - createElement('div') ✓");
+            log("");
+
+            log("2. USANDO appendChild():");
+            var pHeader = document.createElement("p");
+            var textP = document.createTextNode("Parágrafo adicionado ao header");
+
+            pHeader.appendChild(textP);
+            header.appendChild(pHeader);
+            header.appendChild(title);
+            log("   - pHeader.appendChild(textP) ✓");
+            log("   - header.appendChild(pHeader) ✓");
+            log("   - header.appendChild(title) ✓");
+
+            log("");
+            log("3. USANDO removeChild():");
+            var container = document.createElement("div");
+            var span = document.createElement("span");
+            span.textContent = "Span que será removido";
+            
+            container.appendChild(span);
+            log("   - container.appendChild(span) ✓");
+            log("   - Removendo span...");
+            container.removeChild(span);
+            log("   - container.removeChild(span) ✓");
+
+            log("");
+            log("4. USANDO insertBefore():");
+            var footer = document.createElement("footer");
+            var pFooter = document.createElement("p");
+            pFooter.textContent = "Parágrafo do footer";
+            
+            var h2Footer = document.createElement("h2");
+            h2Footer.textContent = "Título H2 do Footer";
+
+            footer.appendChild(pFooter);
+            log("   - footer.appendChild(pFooter) ✓");
+            log("   - Inserindo h2Footer antes de pFooter...");
+            footer.insertBefore(h2Footer, pFooter)
+            log("   - footer.insertBefore(h2Footer, pFooter) ✓");
+
+            log("");
+            log("5. USANDO replaceChild():");
+            var h3 = document.createElement("h3");
+            h3.textContent = "Novo H3 (substituiu H1)";
+            
+            var pai = title.parentNode || header;
+            log("   - Criando novo H3...");
+            log("   - pai.replaceChild(h3, title) ✓");
+
+            log("");
+            log("✅ Todas as operações de manipulação DOM executadas com sucesso!");
+        }
+
+        function limparConsoleManagerTags() {
+            document.getElementById('consoleManagerTags').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+        }
+
+        // ============================================
+        // AMBIENTE 5: TIMERS E ASYNC
+        // ============================================
+
+        function timeS(){
+            const log = criarLog('consoleTimers');
+
+            log("=== DEMONSTRAÇÃO DE TIMERS ===");
+            log("");
+
+            let idade = 16;
+
+            var setTiempoMuerto = setTimeout(function(){
+                log("⏰ [setTimeout EXECUTADO] Após 3 segundos");
+            }, 3000);
+
+            log("1. setTimeout() iniciado");
+            log("   - Executará após 3 segundos");
+            log("   - ID: " + setTiempoMuerto);
+
+            log("");
+            log("2. setInterval() iniciado");
+            log("   - Executará a cada 2 segundos");
+            log("   - Será cancelado quando idade = 18");
+            log("");
+
+            var setIntervalo = setInterval(function(){
+                idade++;
+                log("⏱️ [setInterval] idade atual: " + idade);
+
+                if(idade == 18){
+                    clearInterval(setIntervalo);
+                    log("✅ idade atingiu 18 - CLEARINTERVAL() EXECUTADO!");
+                    log("⛔ Timers foram cancelados!");
+                }
+
+            }, 2000);
+
+            log("Aguarde até que a idade chegue a 18...");
+        }
+
+        function limparConsoleTimers() {
+            document.getElementById('consoleTimers').innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+        }
+
+    </script>
+</body>
+</html>

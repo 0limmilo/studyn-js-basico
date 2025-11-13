@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste de Funções - JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/teste-funcoes.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">🚀 StudyJS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tags-semanticas.html">🏷️ Tags Semânticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="timers-bootstrap.html">⏱️ Timers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="eventos.html">🖱️ Eventos (Prático)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="exemplos-eventos.html">📝 Exemplos de Código</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="teste-funcoes.html">🧪 Teste de Funções</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guia-funcoes-isolado.html">📚 Guia Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes-isolado.html">🔬 Teste Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes-interativo.html">💻 Teste Interativo</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🧪 Teste de Funções JavaScript</h1>
+        <p>Teste todas as funções do script.js de forma interativa e visualize os resultados em tempo real</p>
+    </div>
+
+    <!-- Container Principal -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Coluna Esquerda - Botões e Descrições -->
+            <div class="col-lg-6">
+                <!-- 1. numberTesting -->
+                <div class="function-card">
+                    <h3><span class="emoji">🔢</span>numberTesting()</h3>
+                    <p>Testa tipos de dados numéricos (Infinity, NaN, soma com strings)</p>
+                    <span class="info-badge">Tipos de Dados</span>
+                    <button class="btn-test" onclick="numberTesting()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+                <!-- 2. dayList -->
+                <div class="function-card">
+                    <h3><span class="emoji">📅</span>dayList()</h3>
+                    <p>Cria uma lista dinâmica dos dias da semana usando <code>createElement()</code></p>
+                    <span class="info-badge">DOM Manipulation</span>
+                    <button class="btn-test" onclick="dayList()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+                <!-- 3. parseNumero -->
+                <div class="function-card">
+                    <h3><span class="emoji">🔍</span>parseNumero()</h3>
+                    <p>Demonstra parseFloat, parseInt, toFixed, isNaN e Number.MAX/MIN_VALUE</p>
+                    <span class="info-badge">Parsing & Validação</span>
+                    <button class="btn-test" onclick="parseNumero()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+                <!-- 4. funcaoString -->
+                <div class="function-card">
+                    <h3><span class="emoji">📝</span>funcaoString()</h3>
+                    <p>Trabalha com métodos de string: length, indexOf, slice, replace, split, trim, etc</p>
+                    <span class="info-badge">String Methods</span>
+                    <button class="btn-test" onclick="funcaoString()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+                <!-- 5. arrRay -->
+                <div class="function-card">
+                    <h3><span class="emoji">📊</span>arrRay()</h3>
+                    <p>Testa métodos de array: push, pop, shift, unshift, splice, reverse, join</p>
+                    <span class="info-badge">Array Methods</span>
+                    <button class="btn-test" onclick="arrRay()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+            </div>
+
+            <!-- Coluna Direita - Mais Funções -->
+            <div class="col-lg-6">
+                <!-- 6. objeto -->
+                <div class="function-card">
+                    <h3><span class="emoji">🎯</span>objeto()</h3>
+                    <p>Demonstra criação de objetos com propriedades e métodos using <code>this</code></p>
+                    <span class="info-badge">Objects & Methods</span>
+                    <button class="btn-test" onclick="objeto()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+                <!-- 7. managerTags -->
+                <div class="function-card">
+                    <h3><span class="emoji">🏷️</span>managerTags()</h3>
+                    <p>Manipulação avançada de DOM: appendChild, removeChild, insertBefore, replaceChild</p>
+                    <span class="info-badge">Advanced DOM</span>
+                    <button class="btn-test" onclick="managerTags()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+                <!-- 8. managerTagsAtt -->
+                <div class="function-card">
+                    <h3><span class="emoji">⚙️</span>managerTagsAtt()</h3>
+                    <p>Gerencia atributos HTML: setAttribute, removeAttribute, classList</p>
+                    <span class="info-badge">HTML Attributes</span>
+                    <button class="btn-test" onclick="managerTagsAtt()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+                <!-- 9. chamadDeBacks -->
+                <div class="function-card">
+                    <h3><span class="emoji">📞</span>chamadDeBacks()</h3>
+                    <p>Demonstra o uso de funções callback em cálculos (Pitágoras e área de quadrado)</p>
+                    <span class="info-badge">Callbacks</span>
+                    <button class="btn-test" onclick="chamadDeBacks()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+                <!-- 10. timeS -->
+                <div class="function-card">
+                    <h3><span class="emoji">⏱️</span>timeS()</h3>
+                    <p>Demonstra setTimeout e setInterval com clearInterval quando idade = 18</p>
+                    <span class="info-badge">Async Timers</span>
+                    <button class="btn-test" onclick="timeS()">▶️ Executar</button>
+                    <button class="btn-test" style="background: #dc3545;" onclick="limparConsole()">🗑️ Limpar</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Console Output -->
+        <div class="row">
+            <div class="col-12">
+                <div class="function-card">
+                    <h3><span class="emoji">💻</span>Console Output</h3>
+                    <p>Visualize aqui os resultados de todas as funções executadas</p>
+                    <div class="console-output" id="consoleOutput">
+                        <div class="console-log" style="color: #ffff00;">📌 Abra o console do navegador (F12) para ver mais detalhes</div>
+                        <div class="console-log" style="color: #00ff00;">✅ Console pronto para receber outputs</div>
+                    </div>
+                    <button class="btn-test" style="background: #dc3545; margin-top: 15px;" onclick="limparConsole()">🗑️ Limpar Console</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>🚀 Plataforma de Aprendizado JavaScript | Bootstrap 5 + Vanilla JS</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">Desenvolvido para estudar funções JavaScript de forma interativa</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ============================================
+        // OVERRIDE DO CONSOLE.LOG PARA EXIBIR NA PÁGINA
+        // ============================================
+        const consoleOutput = document.getElementById('consoleOutput');
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            
+            const message = args.map(arg => {
+                if (typeof arg === 'object') {
+                    return JSON.stringify(arg, null, 2);
+                }
+                return String(arg);
+            }).join(' ');
+            
+            const logElement = document.createElement('div');
+            logElement.className = 'console-log';
+            logElement.style.color = '#00ff00';
+            logElement.textContent = '> ' + message;
+            consoleOutput.appendChild(logElement);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        };
+
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            
+            const message = args.map(arg => {
+                if (typeof arg === 'object') {
+                    return JSON.stringify(arg, null, 2);
+                }
+                return String(arg);
+            }).join(' ');
+            
+            const logElement = document.createElement('div');
+            logElement.className = 'console-log';
+            logElement.style.color = '#ff6b6b';
+            logElement.textContent = '❌ ' + message;
+            consoleOutput.appendChild(logElement);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        };
+
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            
+            const message = args.map(arg => {
+                if (typeof arg === 'object') {
+                    return JSON.stringify(arg, null, 2);
+                }
+                return String(arg);
+            }).join(' ');
+            
+            const logElement = document.createElement('div');
+            logElement.className = 'console-log';
+            logElement.style.color = '#ffff00';
+            logElement.textContent = '⚠️ ' + message;
+            consoleOutput.appendChild(logElement);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        };
+
+        // ============================================
+        // FUNÇÃO PARA LIMPAR O CONSOLE
+        // ============================================
+        function limparConsole() {
+            consoleOutput.innerHTML = '<div class="console-log" style="color: #00ff00;">✅ Console limpo</div>';
+        }
+
+        // ============================================
+        // COPIAR TODAS AS FUNÇÕES DO script.js
+        // ============================================
+
+        function numberTesting(){
+            var number = 10;
+
+            // Testando tipos de dados numéricos infinitos
+            console.log("Tipo de dado +Infinity: " + typeof +Infinity);
+            console.log("Tipo de dado -Infinity: " + typeof -Infinity);
+            
+            // Testando tipo de uma variável numérica
+            console.log("Tipo de dado da variavel number: " + typeof number);
+            
+            // NaN representa "Not a Number"
+            console.log("NaN (Not a Number): " + NaN);
+            console.log("Valor da variável number: " + number);
+            console.log("Tipo de dado NaN: " + typeof NaN);
+
+            // Testando soma com concatenação de string
+            var soma = number + "10";
+
+            console.log("Soma number + string (concatenação): " + soma);
+            console.log("Tipo do resultado (number + string): " + typeof soma);
+
+            // Testando valores atribuídos e não atribuídos
+            var semValorAtribuido = null;
+            var variavelCriada;
+
+            console.log("Variável com null atribuído: " + semValorAtribuido);
+            console.log("Variável criada mas não atribuída: " + variavelCriada);
+        }
+
+
+        function dayList (){
+
+            // Array com os dias da semana
+            var day = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+
+            // Pegando o elemento body e criando uma lista
+            var body = document.getElementsByTagName('body');
+            var createUl = document.createElement('ul');
+            var pegaUl = document.getElementsByTagName('ul')
+
+            // Adicionando a lista (ul) ao body
+            body[0].appendChild(createUl);
+
+            console.log("Body com lista adicionada:");
+            console.log(body[0])
+
+            // Iterando sobre cada dia e criando um elemento li
+            for(var i = 0; i < day.length; i++){
+
+                var creatLi = document.createElement('li');
+
+                // Criando nó de texto com o nome do dia
+                var textoDay = document.createTextNode(day[i]);
+                creatLi.appendChild(textoDay);
+                createUl.appendChild(creatLi);
+
+                console.log("Dia criado: " + day[i])
+            }
+
+        }
+
+        function parseNumero(){
+
+            // parseFloat mantém os decimais
+            console.log("parseFloat('20.12033'): " + parseFloat('20.12033'));
+            
+            // parseInt remove os decimais
+            console.log("parseInt('20.12033'): " + parseInt('20.12033'));
+            
+            // toFixed limita o número de casas decimais
+            console.log("(20.12033).toFixed(2): " + (20.12033).toFixed(2));
+
+            // isNaN verifica se o valor NÃO é um número
+            console.log("isNaN('Número'): " + isNaN("Número"));
+            console.log("isNaN(20.12033): " + isNaN(20.12033));
+            console.log("isNaN('20.12033'): " + isNaN("20.12033"));
+
+            // Explicação sobre NaN
+            console.log("NaN diz 'Not a Number' - se é um texto retorna true (não é número), se for número retorna false (é número)");
+            console.log("Valores máximos e mínimos em JavaScript:");
+
+            // Valores limites numéricos
+            console.log("Number.MAX_VALUE (máximo valor possível): " + Number.MAX_VALUE);
+            console.log("Number.MIN_VALUE (mínimo valor positivo possível): " + Number.MIN_VALUE);
+        }
+
+        function funcaoString(){
+
+            var name = "Milo";
+            var name1 = "Ivy Santos";
+
+            // Testando length (comprimento da string)
+            console.log("Comprimento de 'Milo': " + name.length);
+            console.log("Comprimento de 'Ivy Santos': " + name1.length);
+
+            var name2 = "Sylvie Indrath";
+
+            // Testando indexOf (encontra a primeira ocorrência)
+            console.log("indexOf('Indrath') em 'Sylvie Indrath': " + name2.indexOf("Indrath"));
+
+            var nomesCompleto = "Milo Santos, Ivy Santos";
+            
+            // indexOf e lastIndexOf para encontrar múltiplas ocorrências
+            var santos1 = nomesCompleto.indexOf("Santos");
+            var santos2 = nomesCompleto.lastIndexOf("Santos");
+
+            console.log("Primeira ocorrência de 'Santos': " + santos1);
+            console.log("Última ocorrência de 'Santos': " + santos2);
+
+            // Testando slice (extrai parte da string)
+            var indrath = name2.slice(7, 14);
+            console.log("slice(7, 14) de 'Sylvie Indrath': " + indrath);
+
+            // Testando replace (substitui texto)
+            var leywin = name2.replace("Indrath", "Leywin");
+            console.log("Após replace('Indrath', 'Leywin'): " + leywin);
+
+            // Testando toUpperCase e toLowerCase
+            console.log("toUpperCase(): " + leywin.toUpperCase());
+            console.log("toLowerCase(): " + leywin.toLowerCase());
+
+            // Testando trim (remove espaços em branco)
+            var lunaTrim = "          Luna           ";
+            var trimL = lunaTrim.trim();
+            console.log("String original com espaços: '" + lunaTrim + "'");
+            console.log("Após trim(): '" + trimL + "'");
+
+            // Testando split (divide string em array)
+            var nomes = "Milo, Ivy, Silvy, Luna";
+            var splitNomes = nomes.split(", ");
+            console.log("split(', ') de nomes: " + JSON.stringify(splitNomes));
+
+        }
+
+        function arrRay(){
+
+            var ar = ["Milo", "Ivy", "Silvy", "Luna"];
+
+            // Testando propriedade length
+            console.log("Comprimento original do array: " + ar.length);
+            console.log("Array original: " + JSON.stringify(ar));
+            
+            // push() - adiciona elemento no final
+            ar.push("Santos");
+            console.log("Após push('Santos'): " + JSON.stringify(ar));
+            
+            // pop() - remove elemento do final
+            ar.pop("Santos");
+            console.log("Após pop(): " + JSON.stringify(ar));
+            
+            // unshift() - adiciona elemento no início
+            ar.unshift("Santos");
+            console.log("Após unshift('Santos'): " + JSON.stringify(ar));
+            
+            // shift() - remove elemento do início
+            ar.shift("Santos");
+            console.log("Após shift(): " + JSON.stringify(ar));
+            
+            // Acessando o último elemento
+            console.log("Último elemento do array: " + ar[ar.length - 1]);
+            
+            // Array.isArray() verifica se é um array
+            console.log("Array.isArray(4) - é número um array? " + Array.isArray(4));
+            console.log("Array.isArray(ar) - é 'ar' um array? " + Array.isArray(ar));
+
+            console.log("==================================================");
+
+            // splice() - adiciona/remove elementos em posição específica
+            ar.splice(2, 0, "Indrath");
+            console.log("Após splice(2, 0, 'Indrath'): " + JSON.stringify(ar));
+            
+            ar.splice(2, 1);
+            console.log("Após splice(2, 1) - removendo 1 elemento: " + JSON.stringify(ar));
+            
+            // join() - transforma array em string
+            var j = ar.join(", ");
+            console.log("Após join(', '): " + j);
+            
+            // reverse() - inverte a ordem do array
+            console.log("Após reverse(): " + JSON.stringify(ar.reverse()));
+
+        }
+
+        function objeto(){
+
+            // Criando um objeto com propriedades e métodos
+            var mulher = {
+                nome: "Ivy",
+                idade: 18,
+                gosto: function(){
+                    console.log("gosta de café");
+                },
+                ola: function(){
+                    console.log("Olá " + this.nome);
+                },
+                BoasVindas: function(){
+                    return "Sr. " + this.nome;
+                }
+
+            }
+
+            // Acessando propriedade do objeto
+            console.log("Propriedade 'nome' do objeto: " + mulher.nome);
+            
+            // Chamando método do objeto
+            console.log("Executando método 'gosto':");
+            mulher.gosto();
+            
+            // Chamando método que usa 'this' para acessar propriedades
+            console.log("Executando método 'ola' que usa 'this':");
+            mulher.ola();
+            
+            // Chamando método que retorna um valor
+            var boa = mulher.BoasVindas()
+            console.log("Resultado de BoasVindas(): " + boa);
+        }
+
+
+        function managerTags(){
+
+            var title = document.querySelector(".title");
+            var header = document.querySelector(".header");
+            var h2 = document.querySelector(".subtitle");
+            
+            // Se não existirem esses elementos, criar ones de teste
+            if (!title) {
+                title = document.createElement("h1");
+                title.className = "title";
+                document.body.appendChild(title);
+            }
+            
+            if (!header) {
+                header = document.createElement("div");
+                header.className = "header";
+                document.body.appendChild(header);
+            }
+
+            // Criando parágrafo e adicionando ao header
+            var pHeader = document.createElement("p");
+            var textP = document.createTextNode("Parágrafo no Header");
+
+            pHeader.appendChild(textP);
+            header.appendChild(pHeader);
+
+            console.log("Header com parágrafo adicionado:");
+            console.log(header);
+
+            // Testando textContent para adicionar texto
+            title.textContent = "Título H1";
+            if (h2) h2.innerHTML = "Subtítulo H2";
+
+            // Removendo elementos
+            console.log("--- Testando removeChild ---");
+            var container = document.createElement("div");
+            var body = document.querySelector("body");
+            var span = document.createElement("span");
+            container.classList = "container";
+            
+
+            body.appendChild(container);
+            container.appendChild(span);
+
+            var spanContainer = document.querySelector("div span");
+
+            container.removeChild(spanContainer);
+            console.log("Span removido do container:");
+            console.log(container);
+
+            // Testando insertBefore
+            console.log("--- Testando insertBefore ---");
+            var footer = document.createElement("footer");
+            var pFooter = document.createElement("p");
+            var h2Footer = document.createElement("h2");
+
+            footer.classList = "Footer"
+            h2Footer.classList = "h2-Title-Footer";
+
+            body.appendChild(footer);
+            footer.appendChild(pFooter);
+
+            var footerP = document.querySelector(".Footer p");
+
+            footer.insertBefore(h2Footer, footerP)
+
+            console.log("H2 inserido antes do parágrafo:");
+            console.log(footer);
+
+            // Testando replaceChild
+            console.log("--- Testando replaceChild ---");
+            var h3 = document.createElement("h3");
+
+            h3.classList = "H3";
+
+            var textH3 = document.createTextNode(" Texto do H3 ");
+
+            h3.appendChild(textH3);
+
+            var pai = title.parentNode;
+
+            pai.replaceChild(h3, title);
+
+            console.log("H1 foi substituído por H3:");
+            console.log(h3);
+
+        }
+
+        function managerTagsAtt(){
+
+            var title = document.querySelector(".title");
+            
+            if (!title) {
+                title = document.createElement("h1");
+                title.className = "title";
+                document.body.appendChild(title);
+                title.textContent = "Título de Teste";
+            }
+
+            // Criando imagem
+            var img = document.createElement("img");
+            var body = document.querySelector("body");
+
+            // Testando setAttribute para adicionar atributos
+            console.log("--- Testando setAttribute ---");
+            img.setAttribute("src", "luna-image-grok.jpeg");
+            console.log("setAttribute('src', 'luna-image-grok.jpeg')");
+            
+            img.setAttribute("class", "luna-image-grok");
+            console.log("setAttribute('class', 'luna-image-grok')");
+            
+            img.setAttribute("style", "max-width: 200px; border-radius: 8px; display: none;");
+            console.log("setAttribute('style', '...')");
+            
+            // Adicionando ID ao title
+            title.setAttribute("id", "meu-titulo");
+            console.log("title.setAttribute('id', 'meu-titulo')");
+
+            body.appendChild(img);
+            console.log("Imagem adicionada ao body:");
+            console.log(img);
+
+            // Testando removeAttribute
+            console.log("--- Testando removeAttribute ---");
+            console.log("Antes de removeAttribute - classes do title: " + title.getAttribute("class"));
+            title.removeAttribute("class");
+            console.log("Após removeAttribute('class'):");
+            console.log(title);
+
+        }
+
+        function chamadDeBacks(){
+
+            console.log("--- DEMONSTRAÇÃO DE FUNÇÕES CALLBACK ---");
+            console.log("Callbacks são funções passadas como argumento para outras funções");
+            console.log("");
+
+            // Definindo a função callback
+            function callback(number){
+                console.log("Seu resultado: " + number);
+            }
+
+            // Função que calcula hipotenusa e executa callback com o resultado
+            function pitagoras(h, b, call){
+                console.log("Calculando Pitágoras com h=" + h + ", b=" + b);
+                var c = Math.sqrt(h**2 + b**2);
+                console.log("Teorema de Pitágoras: c² = h² + b²");
+                call(c);
+            }
+
+            // Função que calcula área e executa callback com o resultado
+            function quadrado(x, y, call){
+                console.log("Calculando área com x=" + x + ", y=" + y);
+                var baseXaltura = x * y;
+                console.log("Área = base × altura");
+                call(baseXaltura);
+            }
+
+            console.log("--- Executando quadrado(2.87, 4.75, callback) ---");
+            quadrado(2.87, 4.75, callback);
+            
+            console.log("");
+            console.log("--- Executando pitagoras(3, 4, callback) ---");
+            pitagoras(3, 4, callback);
+
+        }
+
+        function timeS(){
+
+            console.log("--- DEMONSTRAÇÃO DE TIMERS ---");
+            console.log("");
+
+            let idade = 16;
+
+            // Testando setTimeout (executa uma vez após X milissegundos)
+            var setTiempoMuerto = setTimeout(function(){
+                console.log("⏰ Console dentro do timeOut (após 3 segundos)");
+            }, 3000);
+
+            console.log("setTimeout iniciado (executará em 3 segundos)");
+            console.log("Console fora do timeOut");
+
+            // Testando setInterval (executa repetidamente a cada X milissegundos)
+            console.log("");
+            console.log("--- Iniciando setInterval ---");
+            
+            var setIntervalo = setInterval(function(){
+                idade++;
+                console.log("⏱️ idade atual: " + idade);
+
+                // Condição DENTRO do callback para parar quando idade = 18
+                if(idade == 18){
+                    clearInterval(setIntervalo);
+                    console.log("✅ Você é maior de idade, os timers foram cancelados!");
+                }
+
+            }, 2000);
+
+            console.log("setInterval iniciado (a cada 2 segundos até idade = 18)");
+            console.log("Console fora do setInterval"); 
+            
+        }
+
+    </script>
+</body>
+</html>

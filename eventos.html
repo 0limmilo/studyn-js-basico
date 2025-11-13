@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos de Mouse e Teclado - JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/eventos.css">
+    
+</head>
+<body>
+
+    <!-- Navbar Bootstrap -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">📓 Midia Note</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tags-semanticas.html">🏷️ Tags Semânticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="timers-bootstrap.html">⏱️ Timers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="eventos.html">🖱️ Eventos (Prático)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="exemplos-eventos.html">📝 Exemplos de Código</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes.html">🧪 Teste de Funções</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guia-funcoes-isolado.html">📚 Guia Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes-isolado.html">🔬 Teste Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes-interativo.html">💻 Teste Interativo</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <header>
+            <h1>🖱️ Eventos de Mouse e Teclado</h1>
+            <p>Aprenda a capturar e responder a eventos do usuário</p>
+        </header>
+
+        <!-- EVENTOS DE MOUSE -->
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>1️⃣ click</h3>
+                    <p>Dispara quando você clica no elemento</p>
+                    <div class="evento-elemento" id="click-demo">
+                        Clique aqui!
+                    </div>
+                    <div class="evento-log" id="click-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('click-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>2️⃣ dblclick</h3>
+                    <p>Dispara quando você clica duas vezes no elemento</p>
+                    <div class="evento-elemento" id="dblclick-demo">
+                        Clique duas vezes!
+                    </div>
+                    <div class="evento-log" id="dblclick-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('dblclick-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>3️⃣ mouseover</h3>
+                    <p>Dispara quando o mouse entra no elemento</p>
+                    <div class="evento-elemento" id="mouseover-demo">
+                        Passe o mouse aqui
+                    </div>
+                    <div class="evento-log" id="mouseover-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('mouseover-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>4️⃣ mouseout</h3>
+                    <p>Dispara quando o mouse sai do elemento</p>
+                    <div class="evento-elemento" id="mouseout-demo">
+                        Saia do elemento
+                    </div>
+                    <div class="evento-log" id="mouseout-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('mouseout-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>5️⃣ mouseenter</h3>
+                    <p>Como mouseover, mas não bubbles (melhor performance)</p>
+                    <div class="evento-elemento" id="mouseenter-demo">
+                        Mouseenter aqui
+                    </div>
+                    <div class="evento-log" id="mouseenter-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('mouseenter-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>6️⃣ mouseleave</h3>
+                    <p>Como mouseout, mas não bubbles (melhor performance)</p>
+                    <div class="evento-elemento" id="mouseleave-demo">
+                        Mouseleave daqui
+                    </div>
+                    <div class="evento-log" id="mouseleave-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('mouseleave-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>7️⃣ mousemove</h3>
+                    <p>Dispara continuamente conforme o mouse se move</p>
+                    <div class="evento-elemento" id="mousemove-demo">
+                        Mova o mouse aqui
+                    </div>
+                    <div class="evento-log" id="mousemove-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('mousemove-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <!-- EVENTOS DE TECLADO -->
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>8️⃣ keydown</h3>
+                    <p>Dispara quando uma tecla é pressionada</p>
+                    <input type="text" id="keydown-input" class="form-control" placeholder="Digite aqui...">
+                    <div class="evento-log" id="keydown-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('keydown-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>9️⃣ keyup</h3>
+                    <p>Dispara quando uma tecla é liberada</p>
+                    <input type="text" id="keyup-input" class="form-control" placeholder="Digite aqui...">
+                    <div class="evento-log" id="keyup-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('keyup-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>🔟 keypress</h3>
+                    <p>Dispara quando um caractere é digitado (obsoleto, use keydown)</p>
+                    <input type="text" id="keypress-input" class="form-control" placeholder="Digite aqui...">
+                    <div class="evento-log" id="keypress-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('keypress-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <!-- EVENTOS DE FOCO -->
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>1️⃣1️⃣ focus</h3>
+                    <p>Dispara quando o elemento recebe foco</p>
+                    <input type="text" id="focus-input" class="form-control" placeholder="Clique para dar foco...">
+                    <div class="evento-log" id="focus-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('focus-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="evento-box">
+                    <h3>1️⃣2️⃣ blur</h3>
+                    <p>Dispara quando o elemento perde foco</p>
+                    <input type="text" id="blur-input" class="form-control" placeholder="Clique e saia...">
+                    <div class="evento-log" id="blur-log"></div>
+                    <button class="btn btn-sm btn-secondary btn-limpar" onclick="limparLog('blur-log')">Limpar Log</button>
+                </div>
+            </div>
+
+            <!-- RESUMO -->
+            <div class="col-12">
+                <div class="evento-box">
+                    <h3>📋 Resumo de Eventos</h3>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5 style="color: #667eea;">🖱️ Mouse</h5>
+                            <ul class="list-unstyled">
+                                <li>• click</li>
+                                <li>• dblclick</li>
+                                <li>• mouseover / mouseout</li>
+                                <li>• mouseenter / mouseleave</li>
+                                <li>• mousemove</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 style="color: #667eea;">⌨️ Teclado</h5>
+                            <ul class="list-unstyled">
+                                <li>• keydown (sempre funciona)</li>
+                                <li>• keyup</li>
+                                <li>• keypress (obsoleto)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 style="color: #667eea;">👁️ Foco</h5>
+                            <ul class="list-unstyled">
+                                <li>• focus (elemento recebe foco)</li>
+                                <li>• blur (elemento perde foco)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Midia Note - Eventos de Mouse e Teclado | Bootstrap 5</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function addLog(logId, message) {
+            var log = document.getElementById(logId);
+            var timestamp = new Date().toLocaleTimeString('pt-BR');
+            log.textContent += "[" + timestamp + "] " + message + "\n";
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function limparLog(logId) {
+            document.getElementById(logId).textContent = "";
+        }
+
+        // 1. CLICK
+        document.getElementById("click-demo").addEventListener("click", function() {
+            addLog("click-log", "✅ Clique detectado!");
+            this.style.background = "#667eea";
+            this.style.color = "white";
+        });
+
+        // 2. DBLCLICK
+        document.getElementById("dblclick-demo").addEventListener("dblclick", function() {
+            addLog("dblclick-log", "✅ Duplo clique detectado!");
+            this.style.background = "#764ba2";
+            this.style.color = "white";
+        });
+
+        // 3. MOUSEOVER
+        document.getElementById("mouseover-demo").addEventListener("mouseover", function() {
+            addLog("mouseover-log", "➡️ Mouse sobre o elemento");
+            this.style.background = "#2ecc71";
+            this.style.color = "white";
+        });
+
+        // 4. MOUSEOUT
+        document.getElementById("mouseout-demo").addEventListener("mouseout", function() {
+            addLog("mouseout-log", "⬅️ Mouse saiu do elemento");
+            this.style.background = "#e74c3c";
+            this.style.color = "white";
+        });
+
+        // 5. MOUSEENTER
+        document.getElementById("mouseenter-demo").addEventListener("mouseenter", function() {
+            addLog("mouseenter-log", "➡️ Mouseenter detectado");
+            this.style.background = "#3498db";
+            this.style.color = "white";
+        });
+
+        // 6. MOUSELEAVE
+        document.getElementById("mouseleave-demo").addEventListener("mouseleave", function() {
+            addLog("mouseleave-log", "⬅️ Mouseleave detectado");
+            this.style.background = "#f39c12";
+            this.style.color = "white";
+        });
+
+        // 7. MOUSEMOVE
+        document.getElementById("mousemove-demo").addEventListener("mousemove", function(event) {
+            var x = event.clientX;
+            var y = event.clientY;
+            addLog("mousemove-log", "X: " + x + ", Y: " + y);
+        });
+
+        // 8. KEYDOWN
+        document.getElementById("keydown-input").addEventListener("keydown", function(event) {
+            addLog("keydown-log", "⬇️ Tecla pressionada: " + event.key);
+        });
+
+        // 9. KEYUP
+        document.getElementById("keyup-input").addEventListener("keyup", function(event) {
+            addLog("keyup-log", "⬆️ Tecla liberada: " + event.key);
+        });
+
+        // 10. KEYPRESS
+        document.getElementById("keypress-input").addEventListener("keypress", function(event) {
+            addLog("keypress-log", "⌨️ Caractere: " + event.key);
+        });
+
+        // 11. FOCUS
+        document.getElementById("focus-input").addEventListener("focus", function() {
+            addLog("focus-log", "👁️ Campo recebeu foco");
+            this.style.borderColor = "#667eea";
+            this.style.boxShadow = "0 0 5px #667eea";
+        });
+
+        // 12. BLUR
+        document.getElementById("blur-input").addEventListener("blur", function() {
+            addLog("blur-log", "👁️ Campo perdeu foco");
+            this.style.borderColor = "#ddd";
+            this.style.boxShadow = "none";
+        });
+    </script>
+
+</body>
+</html>

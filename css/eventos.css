@@ -1,0 +1,87 @@
+body {
+    background: #f8f9fa;
+}
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+.evento-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-left: 5px solid #667eea;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+.evento-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+.evento-box h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+}
+.evento-elemento {
+    padding: 20px;
+    background: #f8f9fa;
+    border: 2px dashed #667eea;
+    border-radius: 8px;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.evento-elemento:hover {
+    background: #e7e9f5;
+    border-color: #764ba2;
+}
+.evento-log {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    max-height: 120px;
+    overflow-y: auto;
+    border-left: 3px solid #667eea;
+    min-height: 60px;
+    color: #333;
+    margin-top: 10px;
+}
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background: #d5f4e6;
+    color: #27ae60;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 10px;
+}
+.btn-limpar {
+    margin-top: 10px;
+}
+footer {
+    background: #2c3e50;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+code {
+    background: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #e74c3c;
+    font-size: 13px;
+}

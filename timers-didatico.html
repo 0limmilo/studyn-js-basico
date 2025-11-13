@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timers Didáticos - setInterval e setTimeout</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/timers-didatico.css">
+</head>
+<body>
+
+    <!-- Navbar Bootstrap -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">📓 Midia Note</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tags-semanticas.html">🏷️ Tags Semânticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="timers-didatico.html">⏱️ Timers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="navegacao.html">🌐 Navegação</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <header>
+            <h1>⏱️ Exemplos Didáticos: setInterval e setTimeout</h1>
+            <p>Aprenda na prática como usar timers em JavaScript</p>
+        </header>
+
+        <div class="row g-3 mb-5">
+
+            <!-- EXEMPLO 1: setTimeout básico -->
+            <div class="col-lg-6">
+                <div class="exemplo">
+                    <h3>1️⃣ setTimeout Básico</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px;">Executa <strong>UMA VEZ</strong> após 2 segundos</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-success" onclick="exemplo1_iniciar()">▶️ Iniciar</button>
+                    </div>
+                    <div class="output" id="output1"></div>
+                    <div class="status" id="status1">Aguardando...</div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 2: setInterval básico -->
+            <div class="col-lg-6">
+                <div class="exemplo">
+                    <h3>2️⃣ setInterval Básico</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px;">Executa <strong>REPETIDAMENTE</strong> a cada 1 segundo</p>
+                    <button class="btn btn-success" onclick="exemplo2_iniciar()">▶️ Iniciar</button>
+                    <button class="btn btn-danger" onclick="exemplo2_parar()">⏹️ Parar</button>
+                    <div class="output" id="output2"></div>
+                    <div class="status" id="status2">Parado</div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 3: setInterval com condição -->
+            <div class="col-lg-6">
+                <div class="exemplo">
+                    <h3>3️⃣ setInterval com Condição</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px;">Para quando <strong>idade = 18</strong></p>
+                    <button class="btn btn-success" onclick="exemplo3_iniciar()">▶️ Iniciar</button>
+                    <button class="btn btn-danger" onclick="exemplo3_parar()">⏹️ Parar</button>
+                    <div class="output" id="output3"></div>
+                    <div class="status" id="status3">Parado</div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 4: Parar com botão (simulado) -->
+            <div class="col-lg-6">
+                <div class="exemplo">
+                    <h3>4️⃣ Parar com Botão (Simulado)</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px;">Para após 3 segundos automaticamente</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-success" onclick="exemplo4_iniciar()">▶️ Iniciar</button>
+                    </div>
+                    <div class="output" id="output4"></div>
+                    <div class="status" id="status4">Parado</div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 5: setTimeout encadeado -->
+            <div class="col-lg-6">
+                <div class="exemplo">
+                    <h3>5️⃣ setTimeout Encadeado</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px;">Melhor que setInterval para tarefas variáveis</p>
+                    <button class="btn btn-success" onclick="exemplo5_iniciar()">▶️ Iniciar</button>
+                    <button class="btn btn-danger" onclick="exemplo5_parar()">⏹️ Parar</button>
+                    <div class="output" id="output5"></div>
+                    <div class="status" id="status5">Parado</div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 6: Função auxiliar com limite -->
+            <div class="col-lg-6">
+                <div class="exemplo">
+                    <h3>6️⃣ Intervalo com Limite</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px;">Para após 4 execuções</p>
+                    <button class="btn btn-success" onclick="exemplo6_iniciar()">▶️ Iniciar</button>
+                    <button class="btn btn-danger" onclick="exemplo6_parar()">⏹️ Parar</button>
+                    <div class="output" id="output6"></div>
+                    <div class="status" id="status6">Parado</div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 7: Múltiplos timers -->
+            <div class="col-lg-6">
+                <div class="exemplo">
+                    <h3>7️⃣ Múltiplos Timers</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px;">3 timers rodando, param após 6 segundos</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-success" onclick="exemplo7_iniciar()">▶️ Iniciar</button>
+                    </div>
+                    <div class="output" id="output7"></div>
+                    <div class="status" id="status7">Parado</div>
+                </div>
+            </div>
+
+            <!-- RESUMO -->
+            <div class="col-12">
+                <div class="exemplo">
+                    <h3>📋 Resumo e Boas Práticas</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 style="color: #667eea; margin-bottom: 10px;">setInterval vs setTimeout</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>setTimeout:</strong> Executa UMA VEZ</li>
+                                <li><strong>setInterval:</strong> Executa REPETIDAMENTE</li>
+                                <li><strong>clearInterval:</strong> Para um intervalo</li>
+                                <li><strong>clearTimeout:</strong> Para um timeout</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 style="color: #667eea; margin-bottom: 10px;">✅ Boas Práticas</h5>
+                            <ul class="list-unstyled">
+                                <li>✔️ Sempre guardar o ID retornado</li>
+                                <li>✔️ Colocar condição DENTRO do callback</li>
+                                <li>✔️ Usar setTimeout encadeado para mais flexibilidade</li>
+                                <li>✔️ Sempre limpar os timers quando não precisar</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Midia Note - Timers Didáticos | Bootstrap 5</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ========================================
+        // EXEMPLO 1: setTimeout básico
+        // ========================================
+        function exemplo1_iniciar() {
+            var output = document.getElementById("output1");
+            var status = document.getElementById("status1");
+            
+            output.textContent = "Aguardando 2 segundos...\n";
+            status.textContent = "⏳ Aguardando...";
+            status.className = "status ativo";
+            
+            setTimeout(function() {
+                output.textContent += "✅ Executei após 2 segundos!\n";
+                status.textContent = "✅ Concluído!";
+                status.className = "status ativo";
+            }, 2000);
+        }
+
+        // ========================================
+        // EXEMPLO 2: setInterval básico
+        // ========================================
+        var contador2 = 0;
+        var intervalo2 = null;
+
+        function exemplo2_iniciar() {
+            var output = document.getElementById("output2");
+            var status = document.getElementById("status2");
+            
+            contador2 = 0;
+            output.textContent = "";
+            status.textContent = "▶️ Rodando...";
+            status.className = "status ativo";
+            
+            intervalo2 = setInterval(function() {
+                contador2++;
+                output.textContent += "Contagem: " + contador2 + "\n";
+                output.scrollTop = output.scrollHeight;
+            }, 1000);
+            
+            // Para automaticamente após 5 segundos
+            setTimeout(function() {
+                if(intervalo2) {
+                    clearInterval(intervalo2);
+                    status.textContent = "⏹️ Parado (timeout automático)";
+                    status.className = "status parado";
+                }
+            }, 5000);
+        }
+
+        function exemplo2_parar() {
+            if(intervalo2) {
+                clearInterval(intervalo2);
+                intervalo2 = null;
+                document.getElementById("status2").textContent = "⏹️ Parado";
+                document.getElementById("status2").className = "status parado";
+            }
+        }
+
+        // ========================================
+        // EXEMPLO 3: setInterval com condição
+        // ========================================
+        var idade3 = 16;
+        var intervalo3 = null;
+
+        function exemplo3_iniciar() {
+            var output = document.getElementById("output3");
+            var status = document.getElementById("status3");
+            
+            idade3 = 16;
+            output.textContent = "";
+            status.textContent = "▶️ Rodando...";
+            status.className = "status ativo";
+            
+            intervalo3 = setInterval(function() {
+                idade3++;
+                output.textContent += "Idade: " + idade3 + "\n";
+                output.scrollTop = output.scrollHeight;
+                
+                if(idade3 === 18) {
+                    clearInterval(intervalo3);
+                    output.textContent += "✅ Parou! Agora é maior de idade!\n";
+                    status.textContent = "✅ Atingiu 18 anos!";
+                    status.className = "status ativo";
+                }
+            }, 1000);
+        }
+
+        function exemplo3_parar() {
+            if(intervalo3) {
+                clearInterval(intervalo3);
+                intervalo3 = null;
+                document.getElementById("status3").textContent = "⏹️ Parado";
+                document.getElementById("status3").className = "status parado";
+            }
+        }
+
+        // ========================================
+        // EXEMPLO 4: Parar com botão (simulado)
+        // ========================================
+        var intervalo4 = null;
+
+        function exemplo4_iniciar() {
+            var output = document.getElementById("output4");
+            var status = document.getElementById("status4");
+            
+            output.textContent = "";
+            status.textContent = "▶️ Rodando (vai parar em 3s)...";
+            status.className = "status ativo";
+            
+            var ticks = 0;
+            intervalo4 = setInterval(function() {
+                ticks++;
+                output.textContent += "Tick... (" + ticks + ")\n";
+                output.scrollTop = output.scrollHeight;
+            }, 1000);
+            
+            setTimeout(function() {
+                clearInterval(intervalo4);
+                output.textContent += "✅ Intervalo parou (como se clicasse num botão)\n";
+                status.textContent = "⏹️ Parado";
+                status.className = "status parado";
+            }, 3000);
+        }
+
+        // ========================================
+        // EXEMPLO 5: setTimeout encadeado
+        // ========================================
+        var numero5 = 0;
+        var timeout5 = null;
+
+        function contagemRecursiva5() {
+            numero5++;
+            var output = document.getElementById("output5");
+            output.textContent += "Número: " + numero5 + "\n";
+            output.scrollTop = output.scrollHeight;
+            
+            if(numero5 < 5) {
+                timeout5 = setTimeout(contagemRecursiva5, 1000);
+            } else {
+                output.textContent += "✅ Contagem terminada!\n";
+                document.getElementById("status5").textContent = "✅ Concluído!";
+                document.getElementById("status5").className = "status ativo";
+            }
+        }
+
+        function exemplo5_iniciar() {
+            var output = document.getElementById("output5");
+            var status = document.getElementById("status5");
+            
+            numero5 = 0;
+            output.textContent = "";
+            status.textContent = "▶️ Rodando...";
+            status.className = "status ativo";
+            
+            contagemRecursiva5();
+        }
+
+        function exemplo5_parar() {
+            if(timeout5) {
+                clearTimeout(timeout5);
+                timeout5 = null;
+                document.getElementById("status5").textContent = "⏹️ Parado";
+                document.getElementById("status5").className = "status parado";
+            }
+        }
+
+        // ========================================
+        // EXEMPLO 6: Intervalo com limite
+        // ========================================
+        var intervalo6 = null;
+
+        function criarIntervaloComLimite(funcao, tempo, maxVezes) {
+            var vezes = 0;
+            var id = setInterval(function() {
+                funcao();
+                vezes++;
+                
+                if(vezes >= maxVezes) {
+                    clearInterval(id);
+                    var output = document.getElementById("output6");
+                    output.textContent += "✅ Atingiu o limite de " + maxVezes + " execuções\n";
+                    document.getElementById("status6").textContent = "✅ Limite atingido!";
+                    document.getElementById("status6").className = "status ativo";
+                }
+            }, tempo);
+            
+            return id;
+        }
+
+        function exemplo6_iniciar() {
+            var output = document.getElementById("output6");
+            var status = document.getElementById("status6");
+            
+            output.textContent = "";
+            status.textContent = "▶️ Rodando...";
+            status.className = "status ativo";
+            
+            intervalo6 = criarIntervaloComLimite(function() {
+                var output = document.getElementById("output6");
+                output.textContent += "Executando função com limite...\n";
+                output.scrollTop = output.scrollHeight;
+            }, 1500, 4);
+        }
+
+        function exemplo6_parar() {
+            if(intervalo6) {
+                clearInterval(intervalo6);
+                intervalo6 = null;
+                document.getElementById("status6").textContent = "⏹️ Parado";
+                document.getElementById("status6").className = "status parado";
+            }
+        }
+
+        // ========================================
+        // EXEMPLO 7: Múltiplos timers
+        // ========================================
+        var todosOsIds7 = [];
+
+        function exemplo7_iniciar() {
+            var output = document.getElementById("output7");
+            var status = document.getElementById("status7");
+            
+            todosOsIds7 = [];
+            output.textContent = "";
+            status.textContent = "▶️ 3 timers rodando...";
+            status.className = "status ativo";
+            
+            for(let i = 0; i < 3; i++) {
+                var id = setInterval(function() {
+                    output.textContent += "Timer " + i + "\n";
+                    output.scrollTop = output.scrollHeight;
+                }, 2000);
+                todosOsIds7.push(id);
+            }
+            
+            setTimeout(function() {
+                todosOsIds7.forEach(function(id) {
+                    clearInterval(id);
+                });
+                output.textContent += "✅ Todos os timers foram parados!\n";
+                status.textContent = "⏹️ Todos parados!";
+                status.className = "status parado";
+            }, 6000);
+        }
+    </script>
+
+</body>
+</html>

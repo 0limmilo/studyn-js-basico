@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Guia de Funções Isoladas - JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="css/guia-funcoes-isolado.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: rgba(0, 0, 0, 0.8) !important;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">🚀 StudyJS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">🏠 Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tags-semanticas.html">🏷️ Tags Semânticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="timers-bootstrap.html">⏱️ Timers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="eventos.html">🖱️ Eventos (Prático)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="exemplos-eventos.html">📝 Exemplos de Código</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes.html">🧪 Teste de Funções</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="guia-funcoes-isolado.html">📚 Guia Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes-isolado.html">🔬 Teste Isolado</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teste-funcoes-interativo.html">💻 Teste Interativo</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>📚 Guia de Funções Isoladas</h1>
+        <p>Aprenda como usar cada função com exemplos práticos e simples</p>
+    </div>
+
+    <!-- Container Principal -->
+    <div class="container-fluid">
+
+        <!-- ========== AMBIENTE 1: TIPOS DE DADOS ========== -->
+        <div class="guide-section">
+            <h2><span class="emoji">🔢</span>Ambiente 1: Tipos de Dados</h2>
+
+            <!-- numberTesting -->
+            <div class="function-example">
+                <h3><span class="emoji">🔢</span>numberTesting() - O que é `typeof`?</h3>
+                
+                <div class="explanation">
+                    <strong>Para quê serve?</strong> Descobre qual o tipo de dados de uma variável (número, texto, boolean, etc)
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Lembre-se:</strong> JavaScript tem 7 tipos de dados principais: string, number, boolean, undefined, null, object e symbol
+                </div>
+
+                <h5>📖 Exemplo Simples:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> idade = <span class="number">25</span>; <br>
+<span class="keyword">var</span> nome = <span class="string">"João"</span>; <br><br>
+
+console.log(<span class="keyword">typeof</span> idade);  <span class="comment">// "number"</span> <br>
+console.log(<span class="keyword">typeof</span> nome);   <span class="comment">// "string"</span> <br>
+console.log(<span class="keyword">typeof</span> <span class="number">Infinity</span>);  <span class="comment">// "number"</span> <br>
+console.log(<span class="keyword">typeof</span> NaN);      <span class="comment">// "number" (surpresa!)</span> <br>
+                </div>
+
+                <h5>🧪 O que testar?</h5>
+                <div class="example-output">
+• Digite um número como 42<br>
+• Digite um texto como "Olá"<br>
+• Veja como o número + string resulta em concatenação<br>
+• Entenda que NaN é do tipo "number" (confuso, mas é assim!)
+                </div>
+
+                <a href="teste-funcoes-isolado.html" class="btn-test">🔗 Teste em Ambiente Isolado</a>
+            </div>
+
+            <!-- parseNumero -->
+            <div class="function-example">
+                <h3><span class="emoji">🔍</span>parseNumero() - Convertendo Strings em Números</h3>
+                
+                <div class="explanation">
+                    <strong>Para quê serve?</strong> Transforma texto que parece número em um número de verdade, para você fazer contas
+                </div>
+
+                <h5>📖 Exemplos com parseFloat() e parseInt():</h5>
+                <div class="code-block">
+<span class="comment">// parseFloat - mantém os decimais</span> <br><br>
+parseFloat(<span class="string">"20.5"</span>);    <span class="comment">// 20.5</span> <br>
+parseFloat(<span class="string">"42"</span>);      <span class="comment">// 42</span> <br><br>
+
+<span class="comment">// parseInt - remove os decimais</span> <br><br>
+parseInt(<span class="string">"20.9"</span>);    <span class="comment">// 20 (não arredonda, só tira!)</span> <br>
+parseInt(<span class="string">"42"</span>);      <span class="comment">// 42</span> <br><br>
+
+<span class="comment">// toFixed - limita casas decimais</span> <br><br>
+(<span class="number">20.129</span>).<span class="function-name">toFixed</span>(<span class="number">2</span>);  <span class="comment">// "20.13" (arredonda!)</span>
+                </div>
+
+                <h5>⚠️ Diferença importantes:</h5>
+                <div class="comparison">
+                    <div class="comparison-box">
+                        <h5>parseInt vs parseFloat</h5>
+                        <div class="code-block">
+parseInt("3.9")   <span class="comment">// 3</span> <br>
+parseFloat("3.9") <span class="comment">// 3.9</span> <br>
+                        </div>
+                    </div>
+                    <div class="comparison-box">
+                        <h5>isNaN - testa se NÃO é número</h5>
+                        <div class="code-block">
+isNaN("texto")    <span class="comment">// true (não é número)</span> <br>
+isNaN("25")       <span class="comment">// false (é número)</span> <br>
+isNaN(25)         <span class="comment">// false (já é número)</span> <br>
+                        </div>
+                    </div>
+                </div>
+
+                <h5>🧪 O que testar?</h5>
+                <div class="example-output">
+• Digite "20.12033"<br>
+• Veja parseFloat retornar 20.12033<br>
+• Veja parseInt retornar 20<br>
+• Veja toFixed retornar "20.12" (com 2 casas decimais)
+                </div>
+
+                <a href="teste-funcoes-isolado.html" class="btn-test">🔗 Teste em Ambiente Isolado</a>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ========== AMBIENTE 2: STRINGS ========== -->
+        <div class="guide-section">
+            <h2><span class="emoji">📝</span>Ambiente 2: Manipulação de Strings</h2>
+
+            <!-- funcaoString -->
+            <div class="function-example">
+                <h3><span class="emoji">📝</span>funcaoString() - Principais Métodos de String</h3>
+                
+                <div class="explanation">
+                    <strong>Para quê serve?</strong> Manipula textos: encontra partes, troca palavras, muda maiúsculas/minúsculas, etc
+                </div>
+
+                <h5>📖 length - Conta caracteres:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> texto = <span class="string">"Olá Mundo"</span>; <br>
+console.log(texto.<span class="function-name">length</span>);  <span class="comment">// 9 (conta espaço também!)</span> <br>
+                </div>
+
+                <h5>📖 indexOf() e lastIndexOf() - Encontra posição:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> frase = <span class="string">"João e Maria"</span>; <br><br>
+frase.<span class="function-name">indexOf</span>(<span class="string">"João"</span>);      <span class="comment">// 0 (posição de início)</span> <br>
+frase.<span class="function-name">indexOf</span>(<span class="string">"e"</span>);          <span class="comment">// 5 (primeira letra 'e')</span> <br>
+frase.<span class="function-name">lastIndexOf</span>(<span class="string">"a"</span>);     <span class="comment">// 11 (último 'a')</span> <br>
+                </div>
+
+                <h5>📖 slice() - Extrai parte do texto:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> texto = <span class="string">"JavaScript"</span>; <br><br>
+texto.<span class="function-name">slice</span>(<span class="number">0</span>, <span class="number">4</span>);   <span class="comment">// "Java" (do índice 0 até 4)</span> <br>
+texto.<span class="function-name">slice</span>(<span class="number">4</span>);     <span class="comment">// "Script" (do índice 4 até final)</span> <br>
+texto.<span class="function-name">slice</span>(-6);    <span class="comment">// "Script" (últimas 6 letras)</span> <br>
+                </div>
+
+                <h5>📖 replace() - Troca texto:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> frase = <span class="string">"Eu gosto de maçã"</span>; <br>
+frase.<span class="function-name">replace</span>(<span class="string">"maçã"</span>, <span class="string">"laranja"</span>);
+<span class="comment">// "Eu gosto de laranja"</span> <br><br>
+
+<span class="keyword">var</span> nome = <span class="string">"Sylvie Indrath"</span>; <br>
+nome.<span class="function-name">replace</span>(<span class="string">"Indrath"</span>, <span class="string">"Leywin"</span>);
+<span class="comment">// "Sylvie Leywin"</span> <br>
+                </div>
+
+                <h5>📖 toUpperCase() e toLowerCase():</h5>
+                <div class="code-block">
+<span class="keyword">var</span> texto = <span class="string">"JavaScript"</span>; <br><br>
+texto.<span class="function-name">toUpperCase</span>();  <span class="comment">// "JAVASCRIPT"</span> <br>
+texto.<span class="function-name">toLowerCase</span>();  <span class="comment">// "javascript"</span> <br>
+                </div>
+
+                <h5>📖 trim() - Remove espaços:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> texto = <span class="string">"   Olá   "</span>; <br><br>
+texto.<span class="function-name">trim</span>();  <span class="comment">// "Olá" (espaços removidos)</span> <br>
+                </div>
+
+                <h5>📖 split() - Divide em array:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> nomes = <span class="string">"João, Maria, Pedro"</span>; <br><br>
+nomes.<span class="function-name">split</span>(<span class="string">", "</span>); <br>
+<span class="comment">// ["João", "Maria", "Pedro"]</span> <br>
+                </div>
+
+                <h5>🧪 O que testar?</h5>
+                <div class="example-output">
+• Digite "Sylvie Indrath"<br>
+• Busque "Indrath" e substitua por "Leywin"<br>
+• Veja todos os métodos funcionando<br>
+• Teste com suas próprias strings!
+                </div>
+
+                <a href="teste-funcoes-isolado.html" class="btn-test">🔗 Teste em Ambiente Isolado</a>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ========== AMBIENTE 3: ARRAYS ========== -->
+        <div class="guide-section">
+            <h2><span class="emoji">📊</span>Ambiente 3: Manipulação de Arrays</h2>
+
+            <!-- arrRay -->
+            <div class="function-example">
+                <h3><span class="emoji">📊</span>arrRay() - Métodos de Array</h3>
+                
+                <div class="explanation">
+                    <strong>Para quê serve?</strong> Manipula listas: adiciona elementos, remove, reordena, transforma em string, etc
+                </div>
+
+                <h5>📖 Array inicial: ["Milo", "Ivy", "Silvy", "Luna"]</h5>
+
+                <h5>📖 push() - Adiciona no final:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pessoas = [<span class="string">"Milo"</span>, <span class="string">"Ivy"</span>]; <br><br>
+pessoas.<span class="function-name">push</span>(<span class="string">"Silvy"</span>); <br>
+<span class="comment">// ["Milo", "Ivy", "Silvy"]</span>
+                </div>
+
+                <h5>📖 pop() - Remove do final:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pessoas = [<span class="string">"Milo"</span>, <span class="string">"Ivy"</span>, <span class="string">"Silvy"</span>]; <br><br>
+pessoas.<span class="function-name">pop</span>();  <span class="comment">// Remove "Silvy"</span> <br>
+<span class="comment">// ["Milo", "Ivy"]</span>
+                </div>
+
+                <h5>📖 shift() - Remove do início:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pessoas = [<span class="string">"Milo"</span>, <span class="string">"Ivy"</span>, <span class="string">"Silvy"</span>]; <br><br>
+pessoas.<span class="function-name">shift</span>();  <span class="comment">// Remove "Milo"</span> <br>
+<span class="comment">// ["Ivy", "Silvy"]</span>
+                </div>
+
+                <h5>📖 unshift() - Adiciona no início:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pessoas = [<span class="string">"Ivy"</span>, <span class="string">"Silvy"</span>]; <br><br>
+pessoas.<span class="function-name">unshift</span>(<span class="string">"Milo"</span>); <br>
+<span class="comment">// ["Milo", "Ivy", "Silvy"]</span>
+                </div>
+
+                <h5>📖 splice() - Adiciona/Remove em qualquer posição:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> arr = [<span class="string">"A"</span>, <span class="string">"B"</span>, <span class="string">"D"</span>]; <br><br>
+
+<span class="comment">// splice(posição, quantos_remover, novo_elemento)</span> <br><br>
+arr.<span class="function-name">splice</span>(<span class="number">2</span>, <span class="number">0</span>, <span class="string">"C"</span>);  <span class="comment">// Insere "C" na posição 2</span> <br>
+<span class="comment">// ["A", "B", "C", "D"]</span> <br><br>
+
+arr.<span class="function-name">splice</span>(<span class="number">2</span>, <span class="number">1</span>);     <span class="comment">// Remove 1 elemento na posição 2</span> <br>
+<span class="comment">// ["A", "B", "D"]</span>
+                </div>
+
+                <h5>📖 reverse() - Inverte a ordem:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> arr = [<span class="string">"A"</span>, <span class="string">"B"</span>, <span class="string">"C"</span>]; <br><br>
+arr.<span class="function-name">reverse</span>();
+<span class="comment">// ["C", "B", "A"]</span> 
+                </div>
+
+                <h5>📖 join() - Transforma em string:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> arr = [<span class="string">"A"</span>, <span class="string">"B"</span>, <span class="string">"C"</span>]; <br><br>
+arr.<span class="function-name">join</span>(<span class="string">", "</span>);  <span class="comment">// "A, B, C"</span> <br>
+arr.<span class="function-name">join</span>(<span class="string">"-"</span>);   <span class="comment">// "A-B-C"</span>
+                </div>
+
+                <h5>🧪 O que testar?</h5>
+                <div class="example-output">
+• Array base: ["Milo", "Ivy", "Silvy", "Luna"]<br>
+• Clique em push() e adicione "Santos"<br>
+• Clique em pop() para remover<br>
+• Use splice() para inserir em posição específica<br>
+• Clique em reverse() para inverter a ordem<br>
+• Use "Resetar Array" para voltar ao início
+                </div>
+
+                <a href="teste-funcoes-isolado.html" class="btn-test">🔗 Teste em Ambiente Isolado</a>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ========== AMBIENTE 4: OBJETOS ========== -->
+        <div class="guide-section">
+            <h2><span class="emoji">🎯</span>Ambiente 4: Objetos</h2>
+
+            <!-- objeto -->
+            <div class="function-example">
+                <h3><span class="emoji">🎯</span>objeto() - O que é um Objeto?</h3>
+                
+                <div class="explanation">
+                    <strong>Para quê serve?</strong> Agrupa dados relacionados (propriedades) e ações (métodos) em um só lugar
+                </div>
+
+                <h5>📖 Criando um objeto simples:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pessoa = {
+  nome: <span class="string">"João"</span>,
+  idade: <span class="number">25</span>,
+  profissao: <span class="string">"Desenvolvedor"</span>
+}; <br><br>
+
+<span class="comment">// Acessando propriedades:</span> <br><br>
+console.log(pessoa.nome);      <span class="comment">// "João"</span> <br>
+console.log(pessoa.idade);     <span class="comment">// 25</span>
+                </div>
+
+                <h5>📖 Objeto com métodos (funções dentro):</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pessoa = { <br>
+  nome: <span class="string">"João"</span>, <br>
+  idade: <span class="number">25</span>, 
+  
+  <span class="comment">// Método (função dentro do objeto)</span> <br>
+  apresentar: <span class="keyword">function</span>() { <br>
+    <span class="keyword">return</span> <span class="string">"Olá, meu nome é "</span> + <span class="keyword">this</span>.nome;
+  } <br>
+}; <br><br>
+
+console.log(pessoa.<span class="function-name">apresentar</span>());
+<span class="comment">// "Olá, meu nome é João"</span>
+                </div>
+
+                <h5>📖 `this` - Referência ao objeto:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> carro = { <br>
+  marca: <span class="string">"Toyota"</span>, <br>
+  ano: <span class="number">2020</span>, <br>
+  
+  info: <span class="keyword">function</span>() {
+    <span class="comment">// 'this' refere-se ao objeto 'carro'</span> <br>
+    <span class="keyword">return</span> <span class="keyword">this</span>.marca + <span class="string">" de "</span> + <span class="keyword">this</span>.ano; <br>
+    }  <br>
+}; <br><br>
+
+console.log(carro.<span class="function-name">info</span>());
+<span class="comment">// "Toyota de 2020"</span>
+                </div>
+
+                <h5>🧪 O que testar?</h5>
+                <div class="example-output">
+• Digite Nome: "Maria", Idade: 30, Profissão: "Designer"<br>
+• Veja o objeto sendo criado<br>
+• Veja os métodos sendo chamados<br>
+• Entenda como 'this' referencia ao objeto
+                </div>
+
+                <a href="teste-funcoes-isolado.html" class="btn-test">🔗 Teste em Ambiente Isolado</a>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ========== AMBIENTE 5: CALLBACKS ========== -->
+        <div class="guide-section">
+            <h2><span class="emoji">📞</span>Ambiente 5: Callbacks</h2>
+
+            <!-- chamadDeBacks -->
+            <div class="function-example">
+                <h3><span class="emoji">📞</span>chamadDeBacks() - O que é Callback?</h3>
+                
+                <div class="explanation">
+                    <strong>Para quê serve?</strong> Passar uma função como argumento para outra função executar depois
+                </div>
+
+                <h5>📖 Exemplo básico de Callback:</h5>
+                <div class="code-block">
+<span class="comment">// Função callback (será chamada depois)</span> <br><br> 
+<span class="keyword">function</span> <span class="function-name">saudacao</span>(nome) { <br>
+  console.log(<span class="string">"Olá "</span> + nome); <br>
+} <br><br>
+
+<span class="comment">// Função que usa callback</span> <br>
+<span class="keyword">function</span> <span class="function-name">cumprimento</span>(nome, callback) {<br>
+  callback(nome);  <span class="comment">// Chama a função callback</span><br>
+}<br><br>
+
+cumprimento(<span class="string">"João"</span>, saudacao);
+<span class="comment">// Resultado: "Olá João"</span>
+                </div>
+
+                <h5>📖 Exemplo com Cálculos:</h5>
+                <div class="code-block">
+<span class="comment">// Callback que mostra resultado</span> <br><br>
+<span class="keyword">function</span> <span class="function-name">mostrarResultado</span>(resultado) {<br>
+  console.log(<span class="string">"Resultado: "</span> + resultado);<br>
+}<br><br>
+
+<span class="comment">// Função que calcula e chama callback</span> <br><br>
+<span class="keyword">function</span> <span class="function-name">calcularArea</span>(largura, altura, callback) { <br><br>
+  <span class="keyword">var</span> area = largura * altura; <br>
+  callback(area); <br>
+} <br><br>
+
+calcularArea(<span class="number">5</span>, <span class="number">10</span>, mostrarResultado);
+<span class="comment">// Resultado: 50</span>
+                </div>
+
+                <h5>⚠️ Vantagem do Callback:</h5>
+                <div class="tip-box">
+                    <strong>💡 Por quê?</strong> Você pode passar diferentes funções para a mesma função. Por exemplo, quando uma operação termina, você quer fazer algo específico - aí você passa a função específica como callback!
+                </div>
+
+                <h5>🧪 O que testar?</h5>
+                <div class="example-output">
+• Veja como a função Pitágoras calcula c² = a² + b²<br>
+• Veja como a função quadrado calcula área = base × altura<br>
+• Ambas usam a mesma função callback para mostrar resultado<br>
+• Entenda que a callback recebe o resultado da função!
+                </div>
+
+                <a href="teste-funcoes-isolado.html" class="btn-test">🔗 Teste em Ambiente Isolado</a>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ========== AMBIENTE 6: DOM ========== -->
+        <div class="guide-section">
+            <h2><span class="emoji">🏷️</span>Ambiente 6: Manipulação de DOM</h2>
+
+            <!-- dayList -->
+            <div class="function-example">
+                <h3><span class="emoji">📅</span>dayList() - Criando Elementos Dinamicamente</h3>
+                
+                <div class="explanation">
+                    <strong>Para quê serve?</strong> Criar elementos HTML usando JavaScript (ao invés de escrever no HTML)
+                </div>
+
+                <h5>📖 Criando lista dinamicamente:</h5>
+                <div class="code-block">
+<span class="comment">// 1. Criar array com dados</span> <br><br>
+<span class="keyword">var</span> dias = [<span class="string">"Seg"</span>, <span class="string">"Ter"</span>, <span class="string">"Qua"</span>]; <br><br>
+
+<span class="comment">// 2. Criar elemento &lt;ul&gt;</span> <br><br>
+<span class="keyword">var</span> ul = document.<span class="function-name">createElement</span>(<span class="string">"ul"</span>);<br><br>
+
+<span class="comment">// 3. Para cada item do array</span> <br><br>
+<span class="keyword">for</span>(<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; dias.length; i++) { <br><br>
+  <span class="comment">// Criar &lt;li&gt;</span> <br>
+  <span class="keyword">var</span> li = document.<span class="function-name">createElement</span>(<span class="string">"li"</span>); <br><br>
+  
+  <span class="comment">// Adicionar texto</span> <br>
+  <span class="keyword">var</span> texto = document.<span class="function-name">createTextNode</span>(dias[i]); <br>
+  li.<span class="function-name">appendChild</span>(texto); <br><br>
+  
+  <span class="comment">// Adicionar li a ul</span> <br>
+  ul.<span class="function-name">appendChild</span>(li); <br>
+} <br><br>
+
+<span class="comment">// 4. Adicionar tudo na página</span><br>
+document.body.<span class="function-name">appendChild</span>(ul);
+                </div>
+
+                <h5>📖 Principais funções DOM:</h5>
+                <div class="comparison">
+                    <div class="comparison-box">
+                        <h5>Criar Elementos</h5>
+                        <div class="code-block">
+<span class="function-name">createElement</span>(<span class="string">"div"</span>)
+<span class="function-name">createTextNode</span>(<span class="string">"texto"</span>)
+                        </div>
+                    </div>
+                    <div class="comparison-box">
+                        <h5>Adicionar ao DOM</h5>
+                        <div class="code-block">
+pai.<span class="function-name">appendChild</span>(filho)
+pai.<span class="function-name">removeChild</span>(filho)
+pai.<span class="function-name">insertBefore</span>(novo, referencia)
+                        </div>
+                    </div>
+                </div>
+
+                <h5>🧪 O que testar?</h5>
+                <div class="example-output">
+• Digite itens separados por vírgula<br>
+• Ex: "Domingo, Segunda, Terça, Quarta, Quinta, Sexta, Sábado"<br>
+• Veja a lista sendo criada dinamicamente na tela!<br>
+• Teste com seus próprios itens
+                </div>
+
+                <a href="teste-funcoes-isolado.html" class="btn-test">🔗 Teste em Ambiente Isolado</a>
+            </div>
+
+            <!-- managerTagsAtt -->
+            <div class="function-example">
+                <h3><span class="emoji">⚙️</span>managerTagsAtt() - Modificando Atributos</h3>
+                
+                <div class="explanation">
+                    <strong>Para quê serve?</strong> Adicionar/remover/modificar atributos HTML (src, id, class, style) com JavaScript
+                </div>
+
+                <h5>📖 setAttribute() - Adiciona atributo:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> img = document.<span class="function-name">createElement</span>(<span class="string">"img"</span>); <br><br>
+img.<span class="function-name">setAttribute</span>(<span class="string">"src"</span>, <span class="string">"foto.jpg"</span>); <br>
+img.<span class="function-name">setAttribute</span>(<span class="string">"alt"</span>, <span class="string">"Minha foto"</span>); <br>
+img.<span class="function-name">setAttribute</span>(<span class="string">"id"</span>, <span class="string">"minhaFoto"</span>); <br><br>
+
+<span class="comment">// Resultado: &lt;img src="foto.jpg" alt="Minha foto" id="minhaFoto"&gt;</span>
+                </div>
+
+                <h5>📖 removeAttribute() - Remove atributo:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> titulo = document.<span class="function-name">querySelector</span>(<span class="string">".title"</span>); <br>
+titulo.<span class="function-name">removeAttribute</span>(<span class="string">"class"</span>);
+<span class="comment">// Remove a classe do elemento</span>
+                </div>
+
+                <h5>📖 getAttribute() - Lê atributo:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> img = document.<span class="function-name">querySelector</span>(<span class="string">"img"</span>); <br>
+<span class="keyword">var</span> src = img.<span class="function-name">getAttribute</span>(<span class="string">"src"</span>); <br>
+console.log(src);  <span class="comment">// "foto.jpg"</span>
+                </div>
+
+                <h5>🧪 O que entender?</h5>
+                <div class="example-output">
+• setAttribute = adiciona atributos HTML<br>
+• removeAttribute = tira atributos<br>
+• getAttribute = lê o atributo<br>
+• Tudo isso sem precisar editar o HTML manualmente!
+                </div>
+
+                <a href="teste-funcoes-isolado.html" class="btn-test">🔗 Teste em Ambiente Isolado</a>
+            </div>
+
+            <!-- managerTags -->
+            <div class="function-example">
+                <h3><span class="emoji">🏷️</span>managerTags() - Manipulação Avançada de DOM</h3>
+                
+                <div class="explanation">
+                    <strong>Para quê serve?</strong> Mover, remover, reordenar elementos na página
+                </div>
+
+                <h5>📖 appendChild() - Adiciona no final:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pai = document.<span class="function-name">querySelector</span>(<span class="string">".container"</span>); <br>
+<span class="keyword">var</span> novo = document.<span class="function-name">createElement</span>(<span class="string">"p"</span>); <br><br>
+novo.textContent = <span class="string">"Novo parágrafo"</span>; <br>
+
+pai.<span class="function-name">appendChild</span>(novo);
+<span class="comment">// Novo elemento adicionado no final</span>
+                </div>
+
+                <h5>📖 removeChild() - Remove elemento:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pai = document.<span class="function-name">querySelector</span>(<span class="string">".container"</span>); <br>
+<span class="keyword">var</span> filho = document.<span class="function-name">querySelector</span>(<span class="string">".container p"</span>); <br><br>
+
+pai.<span class="function-name">removeChild</span>(filho);
+<span class="comment">// Elemento removido do pai</span>
+                </div>
+
+                <h5>📖 insertBefore() - Insere antes:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pai = document.<span class="function-name">querySelector</span>(<span class="string">".container"</span>); <br>
+<span class="keyword">var</span> novo = document.<span class="function-name">createElement</span>(<span class="string">"h2"</span>); <br>
+<span class="keyword">var</span> referencia = document.<span class="function-name">querySelector</span>(<span class="string">".container p"</span>); <br><br>
+
+pai.<span class="function-name">insertBefore</span>(novo, referencia);
+<span class="comment">// H2 inserido ANTES do parágrafo</span>
+                </div>
+
+                <h5>📖 replaceChild() - Substitui elemento:</h5>
+                <div class="code-block">
+<span class="keyword">var</span> pai = document.<span class="function-name">querySelector</span>(<span class="string">".container"</span>); <br>
+<span class="keyword">var</span> h3 = document.<span class="function-name">createElement</span>(<span class="string">"h3"</span>); <br>
+<span class="keyword">var</span> h1 = document.<span class="function-name">querySelector</span>(<span class="string">".container h1"</span>); <br><br>
+
+pai.<span class="function-name">replaceChild</span>(h3, h1);
+<span class="comment">// H1 foi substituído por H3</span>
+                </div>
+
+                <a href="teste-funcoes-isolado.html" class="btn-test">🔗 Teste em Ambiente Isolado</a>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Resumo -->
+        <div class="guide-section" style="background: #e7f3ff;">
+            <h2 style="background: #667eea; color: white;"><span class="emoji">✅</span>Resumo Rápido</h2>
+            
+            <div style="color: #004085;">
+                <h4>🔢 Tipos de Dados</h4>
+                <p>Use <strong>typeof</strong> para descobrir o tipo. Use <strong>parse</strong> para converter strings em números.</p>
+
+                <h4>📝 Strings</h4>
+                <p>Principais métodos: <strong>length, indexOf, slice, replace, toUpperCase, toLowerCase, trim, split</strong></p>
+
+                <h4>📊 Arrays</h4>
+                <p>Principais métodos: <strong>push, pop, shift, unshift, splice, reverse, join</strong></p>
+
+                <h4>🎯 Objetos</h4>
+                <p>Agrupam dados e funções. Use <strong>this</strong> para referir-se ao próprio objeto.</p>
+
+                <h4>📞 Callbacks</h4>
+                <p>Funções passadas como argumentos. Úteis para quando uma ação termina e você quer fazer algo.</p>
+
+                <h4>🏷️ DOM</h4>
+                <p>Crie, modifique e remova elementos. <strong>createElement, appendChild, removeChild, setAttribute, removeAttribute</strong></p>
+            </div>
+
+            <a href="teste-funcoes-isolado.html" class="return-link">
+                <span>🔬</span> Ir para Teste Isolado
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>🚀 Plataforma de Aprendizado JavaScript | Guia Completo de Funções Isoladas</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">Aprenda os conceitos, depois teste em Ambiente Isolado!</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
